@@ -1,0 +1,3105 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Supreme Court of Pakistan — Judicial & Court Case Management Portal</title>
+  <link rel="icon" type="image/png" href="images/Pakistan.png" />
+  <link rel="shortcut icon" type="image/png" href="images/Pakistan.png" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cormorant Garamond (Editorial Serif), Inter (Clean UI), Noto Nastaliq Urdu -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: {
+              950: '#092216',
+              900: '#0D3120',
+              800: '#13462E',
+              700: '#1B5E3F',
+              100: '#E6F1EC',
+            },
+            parchment: {
+              50: '#FBF9F5',
+              100: '#F4EFE6',
+              200: '#E9E0D0',
+              300: '#D7C8AE',
+            },
+            antique: {
+              600: '#967632',
+              500: '#B8964B',
+              400: '#CEB06A',
+              100: '#F7F1E1',
+            },
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            urdu: ['"Noto Nastaliq Urdu"', 'serif'],
+          },
+          boxShadow: {
+            judicial: '0 14px 34px -14px rgba(13, 49, 32, 0.2)',
+            soft: '0 4px 16px -4px rgba(15, 23, 42, 0.08)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #ffffff;
+      color: #1e293b;
+      overflow-x: hidden;
+    }
+
+    html[dir="rtl"] body {
+      font-family: '"Noto Nastaliq Urdu"', 'Inter', serif;
+      line-height: 2.05;
+    }
+
+    html[dir="rtl"] .urdu-tight {
+      line-height: 1.5;
+    }
+
+    /* Accessibility modes */
+    body.high-contrast {
+      background-color: #09120d !important;
+      color: #f8fafc !important;
+    }
+
+    body.high-contrast .a11y-surface {
+      background-color: #122219 !important;
+      color: #f8fafc !important;
+      border-color: #CEB06A !important;
+    }
+
+    body.high-contrast .a11y-muted {
+      color: #cbd5e1 !important;
+    }
+
+    body.grayscale-mode {
+      filter: grayscale(100%);
+    }
+
+    body.dyslexia-spacing {
+      letter-spacing: 0.045em;
+      word-spacing: 0.14em;
+      line-height: 1.85;
+    }
+
+    /* Ticker smooth scroll */
+    @keyframes tickerMarquee {
+      0% {
+        transform: translateX(0%);
+      }
+
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: tickerMarquee 28s linear infinite;
+    }
+
+    .ticker-track:hover {
+      animation-play-state: paused;
+    }
+
+    /* Subtle architectural paper texture */
+    .sketch-paper {
+      background-color: #F4EFE6;
+      background-image:
+        radial-gradient(circle at 78% 35%, rgba(184, 150, 75, 0.16) 0%, transparent 45%),
+        linear-gradient(to bottom, rgba(251, 249, 245, 0.72), rgba(233, 224, 208, 0.82));
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+
+      body {
+        background: #fff !important;
+        color: #000 !important;
+      }
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 9999px;
+    }
+    
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col bg-white text-slate-800 overflow-x-hidden"></body>
+  <!-- Non-blocking Toast Container -->
+  <div id="toastContainer"
+    class="no-print fixed bottom-20 end-5 z-[110] flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none">
+  </div>
+  <!-- ===================================================================== -->
+  <!-- 1. TOP UTILITY & HEADER BAR (NON-STICKY / RELATIVE FLOW)              -->
+  <!-- ===================================================================== -->
+  <!-- Top Dark Pine Utility Strip -->
+  <div class="relative z-30 bg-forest-950 text-slate-200 text-[11px] sm:text-xs border-b border-forest-800 no-print">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-1.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <button type="button" data-quick-modal="anticorruption"
+          class="inline-flex items-center gap-1.5 text-amber-300 hover:text-white font-medium transition cursor-pointer">
+          <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
+          <span data-i18n="utilAntiCorruption">Anti-Corruption Hotline</span>
+        </button>
+        <span class="text-slate-300 hidden sm:inline">SMS: <strong
+            class="text-white font-mono">03411351112</strong></span>
+        <span class="text-slate-300 hidden md:inline">WhatsApp: <strong
+            class="text-white font-mono">03411351112</strong></span>
+        <button type="button" data-quick-modal="overseas"
+          class="hover:text-antique-400 transition cursor-pointer hidden lg:inline-flex items-center gap-1"
+          data-i18n="utilOverseas">
+          Overseas Litigant Facilitation Cell
+        </button>
+      </div>
+      <div class="flex items-center gap-3 sm:gap-4 text-[11px] sm:text-xs">
+        <a href="#cause-lists-section" class="hover:text-antique-400 transition inline-flex items-center gap-1">
+          <i data-lucide="list-checks" class="w-3.5 h-3.5"></i>
+          <span data-i18n="utilCauseList">Cause List</span>
+        </a>
+        <button type="button" data-quick-modal="newsletter"
+          class="hover:text-antique-400 transition inline-flex items-center gap-1 cursor-pointer">
+          <i data-lucide="newspaper" class="w-3.5 h-3.5"></i>
+          <span data-i18n="utilNewsletter">Newsletter</span>
+        </button>
+        <button type="button" data-quick-modal="videolink"
+          class="hover:text-antique-400 transition inline-flex items-center gap-1 cursor-pointer">
+          <i data-lucide="video" class="w-3.5 h-3.5"></i>
+          <span data-i18n="utilVideoLink">Video Link</span>
+        </button>
+        <button type="button" data-quick-modal="downloads"
+          class="hover:text-antique-400 transition inline-flex items-center gap-1 cursor-pointer">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          <span data-i18n="utilDownloads">Downloads</span>
+        </button>
+      </div>
+    </div>
+  </div>
+  <!-- Main Judicial Header (Normal non-sticky relative flow) -->
+  <header id="top" class="relative z-30 bg-white border-b border-slate-200 shadow-sm a11y-surface no-print">
+    <div
+      class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 flex flex-wrap lg:flex-nowrap items-center justify-between gap-3">
+      <!-- Left: Supreme Court Crest + Title -->
+      <a href="#top" class="flex items-center gap-3 shrink-0 group">
+      <img src="images/Pakistan.png" alt="Supreme Court of Pakistan Logo"
+        class="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover ring-2 ring-amber-400/70 shadow-sm shrink-0 transition-transform duration-200 group-hover:scale-105" />
+        <div>
+          <div
+            class="font-serif font-bold text-base sm:text-lg leading-none tracking-wide text-forest-900 uppercase urdu-tight"
+            data-i18n="courtHeaderMain">
+            Supreme Court
+          </div>
+          <div class="text-[10px] sm:text-[11px] font-bold tracking-widest text-antique-600 uppercase mt-0.5"
+            data-i18n="courtHeaderSub">
+            Of Pakistan
+          </div>
+        </div>
+      </a>
+      <!-- Center: Global Search Input -->
+      <form id="globalSearchForm" class="order-3 lg:order-2 w-full lg:w-auto lg:flex-1 max-w-md flex items-stretch">
+        <div class="relative flex-1 flex">
+          <input id="globalSearchInput" type="text"
+            class="w-full h-10 ps-3.5 pe-10 rounded-s-lg border border-slate-300 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-forest-800"
+            data-i18n-placeholder="globalSearchPlaceholder" placeholder="Search cases, judgements, notices..." />
+          <button type="button" id="clearGlobalSearchBtn" aria-label="Clear search"
+            class="hidden absolute end-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <button type="submit" aria-label="Search"
+          class="h-10 px-4 rounded-e-lg bg-forest-800 hover:bg-forest-900 text-white border border-forest-800 inline-flex items-center justify-center shrink-0 transition cursor-pointer">
+          <i data-lucide="search" class="w-4 h-4"></i>
+        </button>
+      </form>
+      <!-- Right: PFC, Advocate Portal, 1818 Helpline, Lang Switch & Auth -->
+      <div class="order-2 lg:order-3 flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button type="button" data-quick-modal="pfc"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-forest-800 hover:bg-forest-900 text-white text-xs font-semibold transition cursor-pointer">
+          <i data-lucide="building-2" class="w-3.5 h-3.5 text-antique-400"></i>
+          <span>PFC</span>
+          <i data-lucide="external-link" class="w-3 h-3 opacity-80"></i>
+        </button>
+        <button type="button" id="openAuthFromHeaderBtn"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-forest-900 hover:bg-forest-800 text-white text-xs font-semibold transition cursor-pointer">
+          <i data-lucide="user-check" class="w-3.5 h-3.5 text-antique-400"></i>
+          <span data-i18n="advocatePortalBtn">Advocate Portal</span>
+        </button>
+        <a href="./admin.php"
+          class="inline-flex items-center gap-1 px-3 py-2 rounded-lg bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-semibold no-underline">Admin
+          Panel</a>
+      
+        <div class="hidden xl:flex flex-col items-end ps-1 text-end leading-tight">
+          <span class="text-xs font-extrabold text-forest-900">1818 <span class="font-semibold text-slate-600"
+              data-i18n="publicHelpline">Public Helpline</span></span>
+          <button type="button" data-quick-modal="app"
+            class="mt-0.5 px-2 py-0.5 rounded bg-forest-800 hover:bg-forest-900 text-white text-[10px] font-bold inline-flex items-center gap-1 cursor-pointer">
+            <i data-lucide="smartphone" class="w-3 h-3 text-antique-400"></i>
+            <span data-i18n="getAppBtn">Get App</span>
+          </button>
+        </div>
+        <!-- English / Urdu Toggle -->
+        <button id="langToggleBtn" type="button"
+          class="px-2.5 py-2 rounded-lg border border-antique-500 bg-parchment-100 hover:bg-antique-100 text-forest-900 text-xs font-bold transition cursor-pointer"
+          title="Toggle English / Urdu">
+          <span id="langToggleLabel">اردو</span>
+        </button>
+        <button type="button" id="openRightNavBtn" onclick="toggleRightNavDrawer(true)" aria-label="Open Navigation Drawer"
+          title="Menu"
+          style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid #14532d;border-radius:8px;background:#166534;color:#ffffff;cursor:pointer;flex-shrink:0;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+            stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+        <!-- Active User Session Chip -->
+        <div id="sessionUserChip"
+          class="hidden items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-forest-100 border border-forest-700/30 text-forest-900 text-xs font-semibold">
+          <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+          <span id="sessionUserName" class="max-w-[90px] truncate"></span>
+          <span id="sessionUserRole"
+            class="px-1.5 py-0.5 rounded bg-forest-900 text-antique-400 text-[10px] uppercase"></span>
+          <button id="sessionLogoutBtn" type="button" class="text-rose-700 hover:underline ms-1 cursor-pointer"
+            data-i18n="logoutLabel">Logout</button>
+        </div>
+      </div>
+    </div>
+    <!-- Primary Navigation Bar with Dropdowns -->
+    <!--
+    <nav aria-label="Primary Court Navigation" class="border-t border-slate-100 bg-white a11y-surface">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 flex items-center justify-between">
+        <div
+          class="flex items-center gap-1 sm:gap-2 overflow-x-auto py-2 text-xs font-medium text-slate-700 a11y-muted">
+          <!-- About Dropdown 
+          <div class="relative nav-dropdown">
+            <button type="button"
+              class="nav-dd-trigger flex items-center gap-1 px-2.5 py-1.5 rounded-md hover:bg-parchment-100 hover:text-forest-900 whitespace-nowrap cursor-pointer">
+              <span data-i18n="navAbout">About</span> <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+            </button>
+            <div
+              class="nav-dd-menu hidden fixed sm:absolute start-0 mt-1 w-56 rounded-xl bg-white border border-slate-200 shadow-xl py-1.5 z-50 text-xs text-slate-700">
+              <a href="#cj-message-section" class="block px-4 py-2 hover:bg-parchment-100 hover:text-forest-900">Chief
+                Justice Message</a>
+              <button type="button" data-quick-modal="history"
+                class="w-full text-start px-4 py-2 hover:bg-parchment-100 hover:text-forest-900 cursor-pointer">Constitutional
+                Mandate &amp; History</button>
+              <button type="button" data-quick-modal="sjc"
+                class="w-full text-start px-4 py-2 hover:bg-parchment-100 hover:text-forest-900 cursor-pointer">Supreme
+                Judicial Council</button>
+            </div>
+          </div>
+          <!-- Judges Dropdown 
+          <div class="relative nav-dropdown">
+            <button type="button"
+              class="nav-dd-trigger flex items-center gap-1 px-2.5 py-1.5 rounded-md hover:bg-parchment-100 hover:text-forest-900 whitespace-nowrap cursor-pointer">
+              <span data-i18n="navJudges">Judges</span> <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+            </button>
+            <div
+              class="nav-dd-menu hidden fixed sm:absolute start-0 mt-1 w-56 rounded-xl bg-white border border-slate-200 shadow-xl py-1.5 z-50 text-xs text-slate-700">
+              <a href="#judges-section" class="block px-4 py-2 hover:bg-parchment-100 hover:text-forest-900">Hon'ble
+                Judges Roster</a>
+              <button type="button" data-quick-modal="roster"
+                class="w-full text-start px-4 py-2 hover:bg-parchment-100 hover:text-forest-900 cursor-pointer">Roster
+                of Sittings</button>
+            </div>
+          </div>
+          <!-- Case Management Dropdown 
+           
+          <div class="relative nav-dropdown">
+            <button type="button"
+              class="nav-dd-trigger flex items-center gap-1 px-2.5 py-1.5 rounded-md hover:bg-parchment-100 hover:text-forest-900 whitespace-nowrap cursor-pointer">
+              <span data-i18n="navCaseMgmt">Case Management</span> <i data-lucide="chevron-down"
+                class="w-3.5 h-3.5"></i>
+            </button>
+            <div
+              class="nav-dd-menu hidden fixed sm:absolute start-0 mt-1 w-60 rounded-xl bg-white border border-slate-200 shadow-xl py-1.5 z-50 text-xs text-slate-700">
+              <a href="#case-docket-section"
+                class="block px-4 py-2 hover:bg-parchment-100 hover:text-forest-900 font-semibold text-forest-900">Live
+                Case Docket &amp; Search</a>
+              <button type="button" id="navOpenHearingModal"
+                class="w-full text-start px-4 py-2 hover:bg-parchment-100 hover:text-forest-900 cursor-pointer">Record
+                Hearing Outcome</button>
+              <a href="#echallan-section" class="block px-4 py-2 hover:bg-parchment-100 hover:text-forest-900">Generate
+                eChallan / PSID</a>
+              <button type="button" data-quick-modal="sops"
+                class="w-full text-start px-4 py-2 hover:bg-parchment-100 hover:text-forest-900 cursor-pointer">SOPs of
+                Fixation of Cases</button>
+            </div>
+          </div>
+          <button type="button" data-quick-modal="library"
+            class="px-2.5 py-1.5 rounded-md hover:bg-parchment-100 hover:text-forest-900 whitespace-nowrap cursor-pointer"
+            data-i18n="navLibrary">Library</button>
+          <button type="button" data-quick-modal="museum"
+            class="px-2.5 py-1.5 rounded-md hover:bg-parchment-100 hover:text-forest-900 whitespace-nowrap cursor-pointer"
+            data-i18n="navMuseum">Museum</button>
+          <button type="button" data-quick-modal="research"
+            class="px-2.5 py-1.5 rounded-md hover:bg-parchment-100 hover:text-forest-900 whitespace-nowrap cursor-pointer"
+            data-i18n="navResearch">Research Centre</button>
+          <a href="#updates-section"
+            class="px-2.5 py-1.5 rounded-md hover:bg-parchment-100 hover:text-forest-900 whitespace-nowrap"
+            data-i18n="navPress">Press Release</a>
+          <button type="button" data-quick-modal="videos"
+            class="px-2.5 py-1.5 rounded-md hover:bg-parchment-100 hover:text-forest-900 whitespace-nowrap cursor-pointer"
+            data-i18n="navMedia">Media Gallery</button>
+          <!-- Public Portal Dropdown
+          
+          <div class="relative nav-dropdown">
+            <button type="button"
+              class="nav-dd-trigger flex items-center gap-1 px-2.5 py-1.5 rounded-md hover:bg-parchment-100 hover:text-forest-900 whitespace-nowrap cursor-pointer">
+              <span data-i18n="navPublicPortal">Public Portal</span> <i data-lucide="chevron-down"
+                class="w-3.5 h-3.5"></i>
+            </button>
+            <div
+              class="nav-dd-menu hidden fixed sm:absolute start-0 mt-1 w-56 rounded-xl bg-white border border-slate-200 shadow-xl py-1.5 z-50 text-xs text-slate-700">
+              <a href="#services-section" class="block px-4 py-2 hover:bg-parchment-100 hover:text-forest-900">Public
+                Facilitation Services</a>
+              <a href="#echallan-section" class="block px-4 py-2 hover:bg-parchment-100 hover:text-forest-900">eChallan
+                / PSID Voucher</a>
+              <button type="button" data-quick-modal="faqs"
+                class="w-full text-start px-4 py-2 hover:bg-parchment-100 hover:text-forest-900 cursor-pointer">Frequently
+                Asked Questions</button>
+            </div>
+          </div>
+          <a href="#footer-section"
+            class="px-2.5 py-1.5 rounded-md hover:bg-parchment-100 hover:text-forest-900 whitespace-nowrap"
+            data-i18n="navContact">Contact Us</a>
+        </div>
+        <button type="button" id="quickRecordHearingHeaderBtn"
+          class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-antique-500 hover:bg-antique-400 text-forest-950 font-bold text-xs transition cursor-pointer shrink-0">
+          <i data-lucide="file-edit" class="w-3.5 h-3.5"></i>
+          <span data-i18n="recordHearingShort">Record Hearing</span>
+        </button>
+      </div>
+    </nav>
+    -->
+  </header>
+  <!-- ===================================================================== -->
+<!-- ===================================================================== -->
+<!-- 2. ARCHITECTURAL HERO BANNER + BENCH/REGISTRY SELECTOR PILLS          -->
+<!-- ===================================================================== -->
+<section class="bg-[#234233] border-b border-parchment-300 relative overflow-hidden">
+  <img src="images/Supreme Court of Pakistan building.jpeg" alt="Supreme Court of Pakistan Building"
+    class="absolute inset-0 w-full h-full object-cover opacity-30 mix-blend-luminosity pointer-events-none" />
+  <div class="absolute inset-0 bg-[#1e3d2f]/65 pointer-events-none"></div>
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <!-- Left Serif Typography & Registry Pills -->
+      <div class="lg:col-span-6 space-y-4 z-10">
+        <div
+          class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/85 border border-antique-500/45 text-forest-900 text-[11px] font-bold tracking-wider uppercase">
+          <i data-lucide="scale" class="w-3.5 h-3.5 text-antique-600"></i>
+          <span id="heroSlideTag" data-i18n="heroSlide1Tag">Constitutional &amp; Digital Justice</span>
+        </div>
+        <h1 id="heroMainTitle"
+          class="font-serif font-bold text-3xl sm:text-5xl lg:text-[3.35rem] text-white leading-[1.08] tracking-tight uppercase urdu-tight">
+          JOURNEY THROUGH REFORM &amp; INNOVATION
+        </h1>
+        <div class="flex items-center gap-3 pt-0.5">
+          <span class="h-[2px] w-10 bg-antique-500"></span>
+          <p class="font-serif font-bold text-sm sm:text-base tracking-[0.22em] text-antique-400 uppercase"
+            data-i18n="heroCourtSubtitle">
+            SUPREME COURT OF PAKISTAN
+          </p>
+          <span class="h-[2px] w-10 bg-antique-500"></span>
+        </div>
+        <p id="heroSlideDesc" class="text-xs sm:text-sm text-slate-100 max-w-xl leading-relaxed">
+          Advancing transparent case fixation, paperless e-filing, real-time cause lists, and citizen-centric
+          facilitation across the apex and appellate courts of Pakistan.
+        </p>
+        <!-- Interactive Bench / Registry Selector Pills -->
+        <div class="pt-1">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-antique-400 mb-2"
+            data-i18n="registrySelectorLabel">
+            Select Bench / Registry
+          </div>
+          <div id="registryPillsContainer" class="flex flex-wrap gap-1.5">
+            <!-- Populated via JS -->
+          </div>
+          <p id="registryActiveInfo"
+            class="text-[11px] text-forest-800 font-medium mt-2 bg-white/75 border border-parchment-300 rounded-lg px-3 py-1.5">
+            Principal Seat Islamabad — Constitution Avenue, Sector G-5/2, Islamabad.
+          </p>
+        </div>
+        <!-- Slide & Quick CTA Controls -->
+        <div class="flex flex-wrap items-center gap-2.5 pt-1">
+          <button type="button" id="prevHeroSlideBtn" aria-label="Previous Hero Banner"
+            class="w-9 h-9 rounded-full bg-white/95 hover:bg-forest-900 hover:text-white border border-antique-500/50 text-forest-900 flex items-center justify-center shadow-sm transition cursor-pointer">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+          </button>
+          <button type="button" id="nextHeroSlideBtn" aria-label="Next Hero Banner"
+            class="w-9 h-9 rounded-full bg-white/95 hover:bg-forest-900 hover:text-white border border-antique-500/50 text-forest-900 flex items-center justify-center shadow-sm transition cursor-pointer">
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+          <a href="#case-docket-section"
+            class="ms-1 px-4 py-2 rounded-lg bg-forest-800 hover:bg-forest-900 text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 shadow transition">
+            <i data-lucide="gavel" class="w-4 h-4 text-antique-400"></i>
+            <span data-i18n="exploreDocketBtn">Search Case Docket</span>
+          </a>
+          <a href="#echallan-section"
+            class="px-4 py-2 rounded-lg bg-antique-500 hover:bg-antique-400 text-forest-950 text-xs sm:text-sm font-bold inline-flex items-center gap-2 shadow transition">
+            <i data-lucide="receipt" class="w-4 h-4"></i>
+            <span>Generate PSID</span>
+          </a>
+        </div>
+      </div>
+      <div class="hidden lg:block lg:col-span-6"></div>
+    </div>
+  </div>
+</section>
+  <!-- ===================================================================== -->
+  <!-- 3. PENDENCY & STATISTICS STRIP + INTERACTIVE FILTER / ASSISTANT PILLS -->
+  <!-- ===================================================================== -->
+  <section aria-label="Case Pendency Statistics" class="bg-forest-900 text-white border-b border-forest-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="text-center text-[11px] font-bold tracking-[0.28em] text-antique-400 uppercase mb-3">
+        NOVEMBER &bull; 2026 &bull; PKT
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4 items-center">
+        <!-- Timestamp & Live PKT Clock -->
+        <div class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-forest-950/75 border border-forest-700/60">
+          <div class="w-9 h-9 rounded-lg bg-antique-500/20 text-antique-400 flex items-center justify-center shrink-0">
+            <i data-lucide="clock" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="text-xs font-bold text-white tabular-nums">19-Nov-2026</div>
+            <div id="liveClockDisplay" class="text-[11px] font-mono text-antique-400 tabular-nums">08:10:00 PM PKT</div>
+          </div>
+        </div>
+        <!-- Opening Pendency -->
+        <button type="button" data-pendency-info="opening"
+          class="text-start flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-forest-950/55 hover:bg-forest-800 border border-forest-700/50 transition cursor-pointer">
+          <i data-lucide="folder-open" class="w-6 h-6 text-antique-400 shrink-0"></i>
+          <div>
+            <div id="statOpeningPendency"
+              class="text-base sm:text-lg font-extrabold text-white tabular-nums leading-tight">31,616</div>
+            <div class="text-[10px] font-semibold tracking-wider text-slate-300 uppercase" data-i18n="statOpeningLabel">
+              OPENING PENDENCY</div>
+          </div>
+        </button>
+        <!-- Institution -->
+        <button type="button" data-pendency-info="institution"
+          class="text-start flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-forest-950/55 hover:bg-forest-800 border border-forest-700/50 transition cursor-pointer">
+          <i data-lucide="file-plus-2" class="w-6 h-6 text-antique-400 shrink-0"></i>
+          <div>
+            <div id="statInstitution" class="text-base sm:text-lg font-extrabold text-white tabular-nums leading-tight">
+              77</div>
+            <div class="text-[10px] font-semibold tracking-wider text-slate-300 uppercase"
+              data-i18n="statInstitutionLabel">INSTITUTION</div>
+          </div>
+        </button>
+        <!-- Disposal -->
+        <button type="button" data-pendency-info="disposal"
+          class="text-start flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-forest-950/55 hover:bg-forest-800 border border-forest-700/50 transition cursor-pointer">
+          <i data-lucide="check-square" class="w-6 h-6 text-antique-400 shrink-0"></i>
+          <div>
+            <div id="statDisposal" class="text-base sm:text-lg font-extrabold text-white tabular-nums leading-tight">125
+            </div>
+            <div class="text-[10px] font-semibold tracking-wider text-slate-300 uppercase"
+              data-i18n="statDisposalLabel">DISPOSAL</div>
+          </div>
+        </button>
+        <!-- Closing Pendency -->
+        <button type="button" data-pendency-info="closing"
+          class="text-start flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-forest-950/55 hover:bg-forest-800 border border-forest-700/50 transition cursor-pointer">
+          <i data-lucide="scale" class="w-6 h-6 text-antique-400 shrink-0"></i>
+          <div>
+            <div id="statClosingPendency"
+              class="text-base sm:text-lg font-extrabold text-white tabular-nums leading-tight">31,568</div>
+            <div class="text-[10px] font-semibold tracking-wider text-slate-300 uppercase" data-i18n="statClosingLabel">
+              CLOSING PENDENCY</div>
+          </div>
+        </button>
+      </div>
+      <p class="text-[10px] text-slate-300 mt-2.5 text-center lg:text-end opacity-85" data-i18n="pendencyFootnote">
+        Pendency before transfer of cases to FCC on 13-11-2025: 56,608 &bull; Total cases transferred to FCC: 22,200
+      </p>
+    </div>
+  </section>
+  <!-- "IMPORTANT" Interactive Pills Row -->
+  <div class="bg-parchment-100 border-b border-parchment-300 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center gap-2 text-xs">
+      <span class="inline-flex items-center gap-1 font-extrabold text-forest-900 uppercase tracking-wider me-1">
+        <i data-lucide="pin" class="w-3.5 h-3.5 text-antique-600"></i>
+        <span data-i18n="importantTag">IMPORTANT</span>
+      </span>
+      <button type="button" id="openSmartAssistantBtn"
+        class="px-3 py-1 rounded-md bg-white hover:bg-forest-800 hover:text-white border border-parchment-300 text-forest-900 font-semibold inline-flex items-center gap-1.5 transition cursor-pointer">
+        <i data-lucide="bot" class="w-3.5 h-3.5 text-antique-600"></i>
+        <span>Smart Judicial Assistant</span>
+        <i data-lucide="sparkles" class="w-3 h-3 opacity-75"></i>
+      </button>
+      <button type="button" id="pillOpenAuthBtn"
+        class="px-3 py-1 rounded-md bg-white hover:bg-forest-800 hover:text-white border border-parchment-300 text-forest-900 font-medium inline-flex items-center gap-1.5 transition cursor-pointer">
+        <i data-lucide="briefcase" class="w-3.5 h-3.5 text-antique-600"></i>
+        <span>Advocate Portal</span>
+        <i data-lucide="external-link" class="w-3 h-3 opacity-70"></i>
+      </button>
+      <a href="#echallan-section"
+        class="px-3 py-1 rounded-md bg-white hover:bg-forest-800 hover:text-white border border-parchment-300 text-forest-900 font-medium inline-flex items-center gap-1.5 transition">
+        <i data-lucide="receipt" class="w-3.5 h-3.5 text-antique-600"></i>
+        <span>Generate eChallan/PSID</span>
+        <i data-lucide="arrow-down" class="w-3 h-3 opacity-70"></i>
+      </a>
+      <button type="button" data-quick-modal="sops"
+        class="px-3 py-1 rounded-md bg-white hover:bg-forest-800 hover:text-white border border-parchment-300 text-forest-900 font-medium inline-flex items-center gap-1.5 transition cursor-pointer">
+        <i data-lucide="book-open" class="w-3.5 h-3.5 text-antique-600"></i>
+        <span>SOPs of Fixation of Cases</span>
+        <i data-lucide="external-link" class="w-3 h-3 opacity-70"></i>
+      </button>
+      <button type="button" data-quick-modal="newsletter"
+        class="px-3 py-1 rounded-md bg-white hover:bg-forest-800 hover:text-white border border-parchment-300 text-forest-900 font-medium inline-flex items-center gap-1.5 transition cursor-pointer">
+        <i data-lucide="newspaper" class="w-3.5 h-3.5 text-antique-600"></i>
+        <span>Quarterly Newsletter</span>
+        <i data-lucide="external-link" class="w-3 h-3 opacity-70"></i>
+      </button>
+    </div>
+  </div>
+  <!-- ===================================================================== -->
+  <!-- 4. TWO-ROW QUICK ACTIONS GRID (ALL 12 TILES INTERACTIVE)              -->
+  <!-- ===================================================================== -->
+  <section id="quick-actions-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-9 pb-6">
+    <div class="flex items-center justify-between mb-4">
+      <div class="flex items-center gap-2">
+        <span class="w-1 h-5 bg-forest-800 rounded-full"></span>
+        <h2 class="text-sm font-extrabold tracking-wider text-forest-900 uppercase" data-i18n="quickActionsHeading">
+          QUICK ACTIONS</h2>
+      </div>
+      <span class="text-xs text-slate-500 hidden sm:inline" data-i18n="quickActionsSub">Click any judicial service card
+        to open interactive details or tools</span>
+    </div>
+    <!-- Row 1: 6 Cards -->
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5 mb-3.5">
+      <button type="button" data-quick-modal="pfc"
+        class="group p-4 rounded-xl bg-white border-2 border-antique-500/80 hover:border-forest-800 shadow-soft hover:shadow-judicial text-center flex flex-col items-center justify-center transition cursor-pointer a11y-surface">
+        <div
+          class="w-11 h-11 rounded-full bg-forest-900 text-antique-400 flex items-center justify-center mb-2.5 group-hover:scale-105 transition">
+          <i data-lucide="building-2" class="w-5 h-5"></i>
+        </div>
+        <span class="text-xs font-extrabold text-forest-900">PFC</span>
+        <span class="text-[11px] text-slate-500 mt-0.5 leading-tight">Public Facilitation Centre</span>
+      </button>
+      <button type="button" data-quick-modal="videos"
+        class="group p-4 rounded-xl bg-white border-2 border-antique-500/80 hover:border-forest-800 shadow-soft hover:shadow-judicial text-center flex flex-col items-center justify-center transition cursor-pointer a11y-surface">
+        <div
+          class="w-11 h-11 rounded-full bg-forest-900 text-antique-400 flex items-center justify-center mb-2.5 group-hover:scale-105 transition">
+          <i data-lucide="play-circle" class="w-5 h-5"></i>
+        </div>
+        <span class="text-xs font-extrabold text-forest-900">Videos</span>
+        <span class="text-[11px] text-slate-500 mt-0.5 leading-tight">Training &amp; Informative Videos</span>
+      </button>
+      <button type="button" data-quick-action="case-search"
+        class="group p-4 rounded-xl bg-white border border-slate-200 hover:border-antique-500 shadow-soft hover:shadow-judicial text-center flex flex-col items-center justify-center transition cursor-pointer a11y-surface">
+        <div
+          class="w-11 h-11 rounded-full bg-parchment-100 text-forest-900 border border-antique-500/40 flex items-center justify-center mb-2.5 group-hover:scale-105 transition">
+          <i data-lucide="search" class="w-5 h-5"></i>
+        </div>
+        <span class="text-xs font-bold text-forest-900">Online Case Search</span>
+        <span class="text-[11px] text-slate-500 mt-0.5 leading-tight">Track Docket &amp; Status</span>
+      </button>
+      <button type="button" data-quick-modal="judgements"
+        class="group p-4 rounded-xl bg-white border border-slate-200 hover:border-antique-500 shadow-soft hover:shadow-judicial text-center flex flex-col items-center justify-center transition cursor-pointer a11y-surface">
+        <div
+          class="w-11 h-11 rounded-full bg-parchment-100 text-forest-900 border border-antique-500/40 flex items-center justify-center mb-2.5 group-hover:scale-105 transition">
+          <i data-lucide="scale" class="w-5 h-5"></i>
+        </div>
+        <span class="text-xs font-bold text-forest-900">Judgement Search</span>
+        <span class="text-[11px] text-slate-500 mt-0.5 leading-tight">Reported &amp; Bench Opinions</span>
+      </button>
+      <button type="button" data-quick-action="cause-list"
+        class="group p-4 rounded-xl bg-white border border-slate-200 hover:border-antique-500 shadow-soft hover:shadow-judicial text-center flex flex-col items-center justify-center transition cursor-pointer a11y-surface">
+        <div
+          class="w-11 h-11 rounded-full bg-parchment-100 text-forest-900 border border-antique-500/40 flex items-center justify-center mb-2.5 group-hover:scale-105 transition">
+          <i data-lucide="list-ordered" class="w-5 h-5"></i>
+        </div>
+        <span class="text-xs font-bold text-forest-900">Cause List</span>
+        <span class="text-[11px] text-slate-500 mt-0.5 leading-tight">Monthly &amp; Weekly Lists</span>
+      </button>
+      <button type="button" data-quick-modal="latest-judgements"
+        class="group p-4 rounded-xl bg-white border border-slate-200 hover:border-antique-500 shadow-soft hover:shadow-judicial text-center flex flex-col items-center justify-center transition cursor-pointer a11y-surface">
+        <div
+          class="w-11 h-11 rounded-full bg-parchment-100 text-forest-900 border border-antique-500/40 flex items-center justify-center mb-2.5 group-hover:scale-105 transition">
+          <i data-lucide="book-marked" class="w-5 h-5"></i>
+        </div>
+        <span class="text-xs font-bold text-forest-900">Latest Judgements</span>
+        <span class="text-[11px] text-slate-500 mt-0.5 leading-tight">Recent Supreme Court Orders</span>
+      </button>
+    </div>
+    <!-- Row 2: 6 Additional Action Cards -->
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
+      <button type="button" data-quick-modal="roster"
+        class="group p-3.5 rounded-xl bg-white border border-slate-200 hover:border-antique-500 shadow-soft text-center flex flex-col items-center justify-center transition cursor-pointer a11y-surface">
+        <i data-lucide="calendar-days" class="w-5 h-5 text-forest-800 mb-1.5"></i>
+        <span class="text-xs font-semibold text-slate-800">Roster of Sittings</span>
+      </button>
+      <button type="button" data-quick-modal="museum"
+        class="group p-3.5 rounded-xl bg-white border border-slate-200 hover:border-antique-500 shadow-soft text-center flex flex-col items-center justify-center transition cursor-pointer a11y-surface">
+        <i data-lucide="landmark" class="w-5 h-5 text-forest-800 mb-1.5"></i>
+        <span class="text-xs font-semibold text-slate-800">Museum</span>
+      </button>
+      <button type="button" data-quick-action="press-release"
+        class="group p-3.5 rounded-xl bg-white border border-slate-200 hover:border-antique-500 shadow-soft text-center flex flex-col items-center justify-center transition cursor-pointer a11y-surface">
+        <i data-lucide="newspaper" class="w-5 h-5 text-forest-800 mb-1.5"></i>
+        <span class="text-xs font-semibold text-slate-800">Press Release</span>
+      </button>
+      <button type="button" data-quick-modal="videolink"
+        class="group p-3.5 rounded-xl bg-white border border-slate-200 hover:border-antique-500 shadow-soft text-center flex flex-col items-center justify-center transition cursor-pointer a11y-surface">
+        <i data-lucide="video" class="w-5 h-5 text-forest-800 mb-1.5"></i>
+        <span class="text-xs font-semibold text-slate-800">Video Link</span>
+      </button>
+      <button type="button" data-quick-action="echallan"
+        class="group p-3.5 rounded-xl bg-white border border-slate-200 hover:border-antique-500 shadow-soft text-center flex flex-col items-center justify-center transition cursor-pointer a11y-surface">
+        <i data-lucide="credit-card" class="w-5 h-5 text-forest-800 mb-1.5"></i>
+        <span class="text-xs font-semibold text-slate-800">Generate eChallan</span>
+      </button>
+      <button type="button" data-quick-modal="sops"
+        class="group p-3.5 rounded-xl bg-white border border-slate-200 hover:border-antique-500 shadow-soft text-center flex flex-col items-center justify-center transition cursor-pointer a11y-surface">
+        <i data-lucide="file-text" class="w-5 h-5 text-forest-800 mb-1.5"></i>
+        <span class="text-xs font-semibold text-slate-800">SOPs of Fixation of Cases</span>
+      </button>
+    </div>
+  </section>
+  <!-- ===================================================================== -->
+  <!-- 5. ANNOUNCEMENTS, LATEST UPDATES TABS & PUBLIC SERVICES SIDEBAR       -->
+  <!-- ===================================================================== -->
+  <section id="updates-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Left Column (8 cols): Important Announcements + Latest Updates Tabs -->
+      <div class="lg:col-span-8 space-y-6">
+        <!-- Important Announcements Ticker Box -->
+        <div class="rounded-xl border border-antique-500/60 bg-white overflow-hidden shadow-soft a11y-surface">
+          <div
+            class="bg-gradient-to-r from-parchment-200 via-parchment-100 to-antique-100 px-4 py-2.5 border-b border-antique-500/40 flex items-center gap-2">
+            <i data-lucide="flag" class="w-4 h-4 text-forest-900"></i>
+            <h3 class="text-xs font-extrabold tracking-wider text-forest-900 uppercase" data-i18n="announcementsTitle">
+              Important Announcements
+            </h3>
+          </div>
+          <div class="p-3 bg-parchment-50/75 flex items-center gap-3 overflow-hidden">
+            <span
+              class="px-2.5 py-1 rounded bg-antique-500 text-forest-950 font-extrabold text-[10px] uppercase tracking-wider shrink-0">
+              LATEST
+            </span>
+            <div class="overflow-hidden flex-1">
+              <div class="ticker-track text-xs font-semibold text-forest-900 whitespace-nowrap gap-10">
+                <span>SUPREME COURT OF PAKISTAN INTRODUCES ADVOCATE PORTAL TO FACILITATE ONLINE ACCESS TO JUDICIAL
+                  SERVICES FOR LAWYERS &bull; Thu</span>
+                <span>SOPs FOR E-FILING &amp; URGENT FIXATION OF CONSTITUTIONAL PETITIONS UPDATED FOR NOVEMBER 2026
+                  SESSION &bull; Thu</span>
+                <span>SUPREME COURT OF PAKISTAN INTRODUCES ADVOCATE PORTAL TO FACILITATE ONLINE ACCESS TO JUDICIAL
+                  SERVICES FOR LAWYERS &bull; Thu</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Latest Updates Tabbed Panel with Filter -->
+        <div id="latest-updates-panel"
+          class="rounded-xl border border-slate-200 bg-white overflow-hidden shadow-soft a11y-surface">
+          <div
+            class="bg-forest-900 text-white px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <i data-lucide="calendar-check" class="w-5 h-5 text-antique-400"></i>
+              <h3 class="text-xs sm:text-sm font-bold tracking-wide" data-i18n="latestUpdatesTitle">Latest Updates</h3>
+            </div>
+            <div class="relative w-full sm:w-56">
+              <input id="updatesFilterInput" type="text"
+                class="w-full ps-8 pe-3 py-1 rounded-lg bg-forest-950/80 border border-forest-700 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-antique-400"
+                placeholder="Filter updates..." />
+              <i data-lucide="search"
+                class="w-3.5 h-3.5 text-slate-400 absolute start-2.5 top-1/2 -translate-y-1/2"></i>
+            </div>
+          </div>
+          <!-- Tab Buttons -->
+          <div class="flex flex-wrap border-b border-slate-200 bg-slate-50/80 px-2 pt-1 gap-1 text-xs font-semibold">
+            <button type="button" data-update-tab="Press Release"
+              class="update-tab-btn px-3.5 py-2.5 border-b-2 border-forest-800 text-forest-900 bg-white rounded-t-lg cursor-pointer">
+              Press Release
+            </button>
+            <button type="button" data-update-tab="Notices/Circulars"
+              class="update-tab-btn px-3.5 py-2.5 border-b-2 border-transparent text-slate-600 hover:text-forest-900 cursor-pointer">
+              Notices/Circulars
+            </button>
+            <button type="button" data-update-tab="Judgements"
+              class="update-tab-btn px-3.5 py-2.5 border-b-2 border-transparent text-slate-600 hover:text-forest-900 cursor-pointer">
+              Judgements
+            </button>
+            <button type="button" data-update-tab="Tenders"
+              class="update-tab-btn px-3.5 py-2.5 border-b-2 border-transparent text-slate-600 hover:text-forest-900 cursor-pointer">
+              Tenders
+            </button>
+            <button type="button" data-update-tab="Career"
+              class="update-tab-btn px-3.5 py-2.5 border-b-2 border-transparent text-slate-600 hover:text-forest-900 cursor-pointer">
+              Career
+            </button>
+          </div>
+          <!-- Updates List Container -->
+          <div id="updatesListContainer" class="divide-y divide-slate-100">
+            <!-- Populated via JS -->
+          </div>
+          <div class="px-4 py-3 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-xs">
+            <button type="button" id="viewAllUpdatesBtn"
+              class="font-bold text-forest-900 hover:text-antique-600 inline-flex items-center gap-1 cursor-pointer">
+              <span>View All Updates</span>
+              <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </button>
+            <span id="updatesCategoryCount" class="text-slate-500"></span>
+          </div>
+        </div>
+      </div>
+      <!-- Right Column (4 cols): Public Services Sidebar -->
+      <aside class="lg:col-span-4 rounded-xl border border-slate-200 bg-white overflow-hidden shadow-soft a11y-surface">
+        <div class="bg-forest-900 text-white px-4 py-3 flex items-center gap-2">
+          <i data-lucide="layout-grid" class="w-5 h-5 text-antique-400"></i>
+          <h3 class="text-xs sm:text-sm font-bold tracking-wide" data-i18n="publicServicesTitle">Public Services</h3>
+        </div>
+        <!-- 6 Action Buttons Grid -->
+        <div class="p-3.5 grid grid-cols-2 gap-2.5 border-b border-slate-200 bg-slate-50/60">
+          <button type="button" data-quick-modal="feedback"
+            class="p-2.5 rounded-lg bg-white hover:bg-parchment-100 border border-slate-200 flex items-center gap-2 text-start transition cursor-pointer">
+            <i data-lucide="message-square-text" class="w-4 h-4 text-forest-800 shrink-0"></i>
+            <span class="text-[11px] font-bold text-forest-900 leading-tight">Feedback Portal</span>
+          </button>
+          <button type="button" data-quick-modal="anticorruption"
+            class="p-2.5 rounded-lg bg-white hover:bg-parchment-100 border border-slate-200 flex items-center gap-2 text-start transition cursor-pointer">
+            <i data-lucide="shield-alert" class="w-4 h-4 text-antique-600 shrink-0"></i>
+            <span class="text-[11px] font-bold text-forest-900 leading-tight">Anti-Corruption</span>
+          </button>
+          <button type="button" data-quick-modal="faqs"
+            class="p-2.5 rounded-lg bg-white hover:bg-parchment-100 border border-slate-200 flex items-center gap-2 text-start transition cursor-pointer">
+            <i data-lucide="help-circle" class="w-4 h-4 text-forest-800 shrink-0"></i>
+            <span class="text-[11px] font-bold text-forest-900 leading-tight">FAQs</span>
+          </button>
+          <button type="button" data-quick-modal="pfc"
+            class="p-2.5 rounded-lg bg-white hover:bg-parchment-100 border border-slate-200 flex items-center gap-2 text-start transition cursor-pointer">
+            <i data-lucide="building-2" class="w-4 h-4 text-forest-800 shrink-0"></i>
+            <span class="text-[11px] font-bold text-forest-900 leading-tight">Public Facilitation Portal</span>
+          </button>
+          <button type="button" data-quick-modal="helpline"
+            class="p-2.5 rounded-lg bg-white hover:bg-parchment-100 border border-slate-200 flex items-center gap-2 text-start transition cursor-pointer">
+            <i data-lucide="phone-call" class="w-4 h-4 text-forest-800 shrink-0"></i>
+            <span class="text-[11px] font-bold text-forest-900 leading-tight">Public Helpline - 1818</span>
+          </button>
+          <button type="button" data-quick-action="echallan"
+            class="p-2.5 rounded-lg bg-white hover:bg-parchment-100 border border-slate-200 flex items-center gap-2 text-start transition cursor-pointer">
+            <i data-lucide="receipt" class="w-4 h-4 text-antique-600 shrink-0"></i>
+            <span class="text-[11px] font-bold text-forest-900 leading-tight">Generate eChallan/PSID</span>
+          </button>
+        </div>
+        <!-- 9 Interactive Service List Rows -->
+        <ul id="publicServicesList" class="divide-y divide-slate-100 text-xs font-medium text-slate-700">
+          <!-- Populated via JS -->
+        </ul>
+      </aside>
+    </div>
+  </section>
+  <!-- ===================================================================== -->
+  <!-- 6. CAUSE LISTS BANNER SECTION + INTERACTIVE VIEWER/FILTER MODAL      -->
+  <!-- ===================================================================== -->
+  <section id="cause-lists-section" class="relative bg-forest-950 text-white py-12 sm:py-14 overflow-hidden">
+    <!-- Architectural Backdrop SVG -->
+    <div class="absolute inset-0 opacity-20 pointer-events-none flex items-center justify-center">
+      <img src="images/court interior.jpg" alt="Supreme Court Interior Backdrop"
+        class="w-full h-full object-cover opacity-20" />
+    </div>
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-8">
+        <h2 class="font-serif font-bold text-2xl sm:text-4xl text-white tracking-wide urdu-tight"
+          data-i18n="causeListsHeading">
+          Cause Lists
+        </h2>
+        <p class="text-[11px] font-bold tracking-[0.22em] text-antique-400 uppercase mt-1">
+          SUPREME COURT OF PAKISTAN
+        </p>
+      </div>
+      <!-- Three Cause List Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Card 1: Proposed Cause List -->
+        <div
+          class="rounded-xl bg-white text-slate-800 overflow-hidden shadow-xl border border-antique-500/40 flex flex-col">
+          <div class="bg-forest-900 text-white px-4 py-3">
+            <h3 class="font-bold text-sm">Proposed Cause List</h3>
+            <p class="text-[11px] text-antique-400">Monthly</p>
+          </div>
+          <div class="p-4 flex-1 space-y-2.5 text-xs">
+            <button type="button" data-cause-doc="proposed-7"
+              class="cause-item-btn w-full text-start p-2.5 rounded-lg bg-parchment-50 hover:bg-parchment-100 border border-slate-200 flex items-center gap-2.5 transition cursor-pointer">
+              <i data-lucide="file-check-2" class="w-4 h-4 text-rose-600 shrink-0"></i>
+              <span class="font-semibold text-forest-900">Proposed Cause List - 7 (23-Nov-2026 To 18-Dec-2026)</span>
+            </button>
+          </div>
+        </div>
+        <!-- Card 2: Final Cause List -->
+        <div
+          class="rounded-xl bg-white text-slate-800 overflow-hidden shadow-xl border border-antique-500/40 flex flex-col">
+          <div class="bg-forest-900 text-white px-4 py-3">
+            <h3 class="font-bold text-sm">Final Cause List</h3>
+            <p class="text-[11px] text-antique-400">Weekly</p>
+          </div>
+          <div class="p-4 flex-1 space-y-2.5 text-xs">
+            <button type="button" data-cause-doc="final-46"
+              class="cause-item-btn w-full text-start p-2.5 rounded-lg bg-parchment-50 hover:bg-parchment-100 border border-slate-200 flex items-center gap-2.5 transition cursor-pointer">
+              <i data-lucide="file-check-2" class="w-4 h-4 text-rose-600 shrink-0"></i>
+              <span class="font-semibold text-forest-900">Final Cause List - 46 (16-Nov-2026 To 20-Nov-2026)
+                (Revised)</span>
+            </button>
+            <button type="button" data-cause-doc="final-30l"
+              class="cause-item-btn w-full text-start p-2.5 rounded-lg bg-parchment-50 hover:bg-parchment-100 border border-slate-200 flex items-center gap-2.5 transition cursor-pointer">
+              <i data-lucide="file-check-2" class="w-4 h-4 text-rose-600 shrink-0"></i>
+              <span class="font-semibold text-forest-900">Final Cause List - 30-L (16-Nov-2026 To 20-Nov-2026)</span>
+            </button>
+          </div>
+        </div>
+        <!-- Card 3: De-Listing of Cases -->
+        <div
+          class="rounded-xl bg-white text-slate-800 overflow-hidden shadow-xl border border-antique-500/40 flex flex-col">
+          <div class="bg-forest-900 text-white px-4 py-3">
+            <h3 class="font-bold text-sm">De-Listing of Cases</h3>
+            <p class="text-[11px] text-antique-400">De-listing notices</p>
+          </div>
+          <div class="p-4 flex-1 space-y-2.5 text-xs">
+            <button type="button" data-cause-doc="delist-4"
+              class="cause-item-btn w-full text-start p-2.5 rounded-lg bg-parchment-50 hover:bg-parchment-100 border border-slate-200 flex items-center gap-2.5 transition cursor-pointer">
+              <i data-lucide="file-warning" class="w-4 h-4 text-rose-600 shrink-0"></i>
+              <span class="font-semibold text-forest-900">Delisting Notice - Bench IV (20-Nov-2026)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="text-center mt-8">
+        <button type="button" id="viewAllCauseListsBtn"
+          class="px-5 py-2.5 rounded-lg bg-forest-800 hover:bg-antique-500 hover:text-forest-950 text-white border border-antique-500/70 font-bold text-xs sm:text-sm inline-flex items-center gap-2 shadow-lg transition cursor-pointer">
+          <span>View All Cause Lists</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+  <!-- ===================================================================== -->
+  <!-- 7. MESSAGE OF CHIEF JUSTICE & HONORABLE JUDGES CAROUSEL              -->
+  <!-- ===================================================================== -->
+  <section id="cj-message-section" class="py-12 sm:py-16 bg-white a11y-surface">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+        <!-- Chief Justice Portrait Frame -->
+        <div class="lg:col-span-4 flex justify-center">
+          <div
+            class="w-64 sm:w-72 rounded-xl overflow-hidden border-4 border-parchment-200 shadow-judicial bg-forest-950">
+            <img src="images/Chief Justice.jpg" alt="Hon'ble Chief Justice of Pakistan"
+              class="w-full h-80 object-cover object-top" />
+          </div>
+        </div>
+        <!-- Framed Parchment Message Card -->
+        <div class="lg:col-span-8">
+          <div
+            class="relative rounded-2xl bg-parchment-50 border border-antique-500/50 p-6 sm:p-8 shadow-soft a11y-surface">
+            <div class="text-[11px] font-bold tracking-[0.2em] text-antique-600 uppercase">
+              MESSAGE OF THE HON'BLE CHIEF JUSTICE OF PAKISTAN
+            </div>
+            <h2 class="font-serif font-bold text-2xl sm:text-4xl text-forest-950 mt-1 urdu-tight">
+              Mr. Justice Yahya Afridi
+            </h2>
+            <p class="font-serif italic text-sm sm:text-base text-slate-700 mt-1 a11y-muted">
+              &ldquo;Indeed, Allah commands justice&hellip;&rdquo; <span
+                class="not-italic text-xs text-slate-500">(Surah An-Nahl 16:90)</span>
+            </p>
+            <div class="space-y-3.5 text-xs sm:text-sm text-slate-700 leading-relaxed mt-4 a11y-muted">
+              <p>
+                The Supreme Court of Pakistan serves the people through inexpensive and expeditious administration of
+                justice. Its judgments must provide clarity and certainty in the law, while its proceedings must reflect
+                dignity, impartiality and respect for every person who comes before it. Public confidence in the
+                judiciary is earned through the integrity of both its decisions and its processes.
+              </p>
+              <p>
+                Courts hold a special place in a nation&rsquo;s life. When people resort to the law, they are entitled
+                to expect to be heard fairly and to have their causes decided without fear or favor. The Supreme Court
+                of Pakistan must honor that expectation in every matter entrusted to it. Through clarity, consistency,
+                and reasoned decision-making, it helps strengthen confidence in the administration of justice and the
+                rule of law.
+              </p>
+              <p>
+                Our society is changing, and so are the demands placed upon the courts. New forms of dispute, advances
+                in technology, and growing expectations of openness and accessibility require institutions willing to
+                learn, adapt, and continuously improve. We must meet these challenges while remaining firmly anchored in
+                enduring principles: fidelity to the law, equality before it, judicial independence and respect for the
+                dignity of every person.
+              </p>
+              <p>
+                As Chief Justice of Pakistan, I regard the administration of justice as a shared responsibility. Judges,
+                the Bar, court staff and all institutions forming part of the justice system have distinct roles but a
+                common duty: to serve the people with integrity, fairness and commitment.
+              </p>
+            </div>
+            <!-- Lady Justice / Scales of Justice Vector Emblem in Bottom-Right -->
+            <div class="mt-4 flex justify-end">
+              <svg viewBox="0 0 110 110" class="w-20 h-20 text-antique-600 opacity-90" fill="none" stroke="currentColor"
+                stroke-width="1.8" role="img" aria-label="Lady Justice and Scales Emblem">
+                <circle cx="55" cy="24" r="6" />
+                <path d="M43 44 Q55 34 67 44 L71 78 H39 Z" />
+                <path d="M55 44 V96" />
+                <path d="M38 96 H72" />
+                <path d="M22 48 H88" />
+                <path d="M22 48 L14 68 H30 L22 48 Z" />
+                <path d="M88 48 L80 68 H96 L88 48 Z" />
+                <line x1="88" y1="30" x2="88" y2="96" stroke-dasharray="2 2" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Honorable Judges Showcase Carousel -->
+  <section id="judges-section" class="bg-forest-900 text-white py-12 sm:py-14 border-y border-forest-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-8">
+        <h2 class="font-serif font-bold text-2xl sm:text-4xl text-white urdu-tight" data-i18n="honorableJudgesHeading">
+          Honorable Judges
+        </h2>
+        <p class="text-[11px] font-bold tracking-[0.22em] text-antique-400 uppercase mt-1">
+          SUPREME COURT OF PAKISTAN
+        </p>
+      </div>
+      <div class="relative flex items-center">
+        <button type="button" id="judgesPrevBtn" aria-label="Previous Judges"
+          class="hidden sm:flex w-10 h-10 rounded-full bg-antique-500 hover:bg-antique-400 text-forest-950 items-center justify-center shadow-lg me-3 shrink-0 transition cursor-pointer">
+          <i data-lucide="chevron-left" class="w-5 h-5"></i>
+        </button>
+        <div id="judgesCarouselGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5 flex-1">
+          <!-- Populated via JS -->
+        </div>
+        <button type="button" id="judgesNextBtn" aria-label="Next Judges"
+          class="hidden sm:flex w-10 h-10 rounded-full bg-antique-500 hover:bg-antique-400 text-forest-950 items-center justify-center shadow-lg ms-3 shrink-0 transition cursor-pointer">
+          <i data-lucide="chevron-right" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="flex sm:hidden items-center justify-center gap-3 mt-5">
+        <button type="button" id="judgesPrevMobileBtn"
+          class="px-4 py-2 rounded-lg bg-antique-500 text-forest-950 font-bold text-xs cursor-pointer inline-flex items-center gap-1">
+          <i data-lucide="chevron-left" class="w-4 h-4"></i> Prev
+        </button>
+        <button type="button" id="judgesNextMobileBtn"
+          class="px-4 py-2 rounded-lg bg-antique-500 text-forest-950 font-bold text-xs cursor-pointer inline-flex items-center gap-1">
+          Next <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+  <!-- ===================================================================== -->
+  <!-- 8. CASE MANAGEMENT DOCKET, HEARING RESULTS & eCHALLAN / 17-DIGIT PSID -->
+  <!-- ===================================================================== -->
+  <section id="case-docket-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+    <!-- Case Management Docket & Hearing Result Entry -->
+    <div class="rounded-xl border border-slate-200 bg-white overflow-hidden shadow-judicial a11y-surface">
+      <div class="bg-forest-900 text-white px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <i data-lucide="gavel" class="w-5 h-5 text-antique-400"></i>
+          <div>
+            <h2 class="text-sm sm:text-base font-bold" data-i18n="docketTitle">Court Case Management &amp; Cause Docket
+            </h2>
+            <p class="text-[11px] text-slate-300" data-i18n="docketDesc">Search/filter cases by case number, party,
+              bench, or status; inspect hearing history; record outcomes</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="resetDemoCasesBtn"
+            class="px-3 py-2 rounded-lg bg-forest-800 hover:bg-forest-700 text-slate-200 border border-forest-700 font-semibold text-xs inline-flex items-center gap-1.5 transition cursor-pointer no-print">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5 text-antique-400"></i>
+            <span>Reset Demo Data</span>
+          </button>
+          <button type="button" id="docketRecordHearingBtn"
+            class="px-3.5 py-2 rounded-lg bg-antique-500 hover:bg-antique-400 text-forest-950 font-bold text-xs inline-flex items-center gap-1.5 transition cursor-pointer no-print">
+            <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>
+            <span data-i18n="recordOutcomeBtn">Record Hearing Outcome</span>
+          </button>
+        </div>
+      </div>
+      <!-- Docket Filter Controls -->
+      <div
+        class="p-4 bg-parchment-50 border-b border-slate-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 no-print">
+        <input id="docketFilterSearch" type="text"
+          class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-forest-800"
+          placeholder="Case #, party, counsel..." />
+        <input id="docketBenchFilter" type="text"
+          class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-forest-800"
+          placeholder="Filter by Bench (e.g. Constitutional, Division)..." />
+        <select id="docketCourtFilter"
+          class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm text-slate-800 font-medium focus:outline-none focus:border-forest-800 cursor-pointer">
+          <option value="ALL">All Courts</option>
+          <option value="Supreme Court of Pakistan">Supreme Court of Pakistan</option>
+          <option value="Lahore High Court">Lahore High Court</option>
+          <option value="Islamabad High Court">Islamabad High Court</option>
+          <option value="District & Sessions Court">District &amp; Sessions Court</option>
+        </select>
+        <select id="docketStatusFilter"
+          class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm text-slate-800 font-medium focus:outline-none focus:border-forest-800 cursor-pointer">
+          <option value="ALL">All Statuses</option>
+          <option value="Scheduled">Scheduled</option>
+          <option value="In Hearing">In Hearing</option>
+          <option value="Reserved">Reserved</option>
+          <option value="Adjourned">Adjourned</option>
+          <option value="Disposed">Disposed</option>
+        </select>
+      </div>
+      <!-- Docket Table -->
+      <div class="overflow-x-auto">
+        <table class="w-full text-start border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-parchment-100 text-forest-900 border-b border-slate-200 text-[11px] uppercase tracking-wider">
+              <th class="py-2.5 px-3.5 text-start font-bold">Case #</th>
+              <th class="py-2.5 px-3.5 text-start font-bold">Case Title, Court &amp; Bench</th>
+              <th class="py-2.5 px-3.5 text-start font-bold">Advocate</th>
+              <th class="py-2.5 px-3.5 text-start font-bold">Next Date</th>
+              <th class="py-2.5 px-3.5 text-start font-bold">Status</th>
+              <th class="py-2.5 px-3.5 text-end font-bold">Action</th>
+            </tr>
+          </thead>
+          <tbody id="docketTableBody" class="divide-y divide-slate-100">
+            <!-- Populated via JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <!-- Dedicated eChallan / 17-Digit PSID Voucher Generator Section -->
+    <div id="echallan-section"
+      class="rounded-xl border border-antique-500/50 bg-parchment-50 overflow-hidden shadow-soft a11y-surface">
+      <div class="bg-forest-900 text-white px-5 py-3.5 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <i data-lucide="receipt" class="w-5 h-5 text-antique-400"></i>
+          <div>
+            <h2 class="text-sm sm:text-base font-bold">eChallan &amp; 17-Digit PSID Fee Voucher Generator</h2>
+            <p class="text-[11px] text-slate-300">Generate court fee / copying / paperbook PSID voucher with printable
+              summary</p>
+          </div>
+        </div>
+      </div>
+      <div class="p-5 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <form id="mainChallanForm" class="lg:col-span-6 space-y-3.5 text-xs sm:text-sm no-print">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label for="mainChallanType" class="block font-bold text-slate-700 mb-1">Fee / Petition Type *</label>
+              <select id="mainChallanType"
+                class="w-full px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-900 font-medium">
+                <option value="constitution">Constitutional Petition / CPLA (PKR 2,500)</option>
+                <option value="civil">Civil Appeal / CMA (PKR 1,500)</option>
+                <option value="certified">Certified Copy / Urgent Application (PKR 1,000)</option>
+              </select>
+            </div>
+            <div>
+              <label for="mainChallanPages" class="block font-bold text-slate-700 mb-1">Paperbook / Copy Pages *</label>
+              <input id="mainChallanPages" type="number" min="1" max="1000" value="16"
+                class="w-full px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-900" />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label for="mainChallanPayer" class="block font-bold text-slate-700 mb-1">Depositor / Advocate Name
+                *</label>
+              <input id="mainChallanPayer" type="text" required value="Adv. Kamran Siddiqui"
+                class="w-full px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-900" />
+            </div>
+            <div>
+              <label for="mainChallanCaseRef" class="block font-bold text-slate-700 mb-1">Case / Diary Reference</label>
+              <input id="mainChallanCaseRef" type="text" value="C.P.L.A.-1094/2026"
+                class="w-full px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-900 font-mono" />
+            </div>
+          </div>
+          <button type="submit"
+            class="px-5 py-2.5 rounded-lg bg-forest-800 hover:bg-forest-900 text-white font-bold inline-flex items-center gap-2 shadow transition cursor-pointer">
+            <i data-lucide="file-badge" class="w-4 h-4 text-antique-400"></i>
+            <span>Generate 17-Digit PSID Voucher</span>
+          </button>
+        </form>
+        <!-- Printable Voucher Summary Card -->
+        <div id="mainChallanVoucherCard"
+          class="lg:col-span-6 rounded-xl bg-white border-2 border-antique-500/60 p-5 shadow-soft space-y-3">
+          <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+            <div>
+              <div class="text-[10px] font-bold uppercase tracking-widest text-antique-600">SUPREME COURT OF PAKISTAN
+                &bull; eCHALLAN</div>
+              <div class="font-serif font-bold text-lg text-forest-950">PSID Fee Payment Voucher</div>
+            </div>
+            <button type="button" id="printChallanBtn"
+              class="no-print px-3 py-1.5 rounded-lg bg-parchment-100 hover:bg-antique-100 border border-antique-500/50 text-forest-900 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer">
+              <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+              <span>Print Summary</span>
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <div class="p-2.5 rounded-lg bg-parchment-50 border border-parchment-200">
+              <span class="text-slate-500 block text-[10px] uppercase">17-Digit PSID</span>
+              <strong id="voucherPsidCode"
+                class="font-mono text-sm text-forest-950 tracking-wider">90011911202600481</strong>
+            </div>
+            <div class="p-2.5 rounded-lg bg-parchment-50 border border-parchment-200">
+              <span class="text-slate-500 block text-[10px] uppercase">Total Payable Amount</span>
+              <strong id="voucherAmountText" class="text-sm text-forest-950">PKR 2,900</strong>
+            </div>
+            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+              <span class="text-slate-500 block text-[10px] uppercase">Depositor / Counsel</span>
+              <strong id="voucherPayerText" class="text-slate-800">Adv. Kamran Siddiqui</strong>
+            </div>
+            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+              <span class="text-slate-500 block text-[10px] uppercase">Case / Reference</span>
+              <strong id="voucherRefText" class="font-mono text-slate-800">C.P.L.A.-1094/2026</strong>
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-500">
+            Payable via 1Link / Mobile Banking / Internet Banking / National Bank of Pakistan (NBP) Supreme Court
+            Branch.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ===================================================================== -->
+  <!-- ===================================================================== -->
+<!-- ===================================================================== -->
+<!-- 9. JUSTICE SERVICES MOBILE APP SHOWCASE & EASY REACH (1818)            -->
+<!-- ===================================================================== -->
+<section id="services-section" style="margin-top: -36px; padding-top: 8px;" class="pb-6 bg-white a11y-surface"></section>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+      <!-- Left Card: Justice services -->
+      <div
+        class="lg:col-span-5 rounded-2xl bg-parchment-100 border border-parchment-300 p-6 sm:p-7 shadow-soft a11y-surface">
+        <h3 class="font-serif font-bold text-2xl sm:text-3xl text-forest-950 urdu-tight">Justice services</h3>
+        <p class="text-xs font-bold text-antique-600 mt-1">Within your reach</p>
+        <p class="text-xs sm:text-sm text-slate-600 mt-3 leading-relaxed a11y-muted">
+          Get all our services easily and quickly via the mobile app, track your transactions, receive instant
+          notifications, and enjoy a smart experience wherever you are.
+        </p>
+        <div class="mt-5 flex items-center gap-3">
+          <button type="button" data-quick-modal="app"
+            class="w-10 h-10 rounded-full bg-white hover:bg-forest-800 hover:text-white border border-slate-300 text-forest-900 flex items-center justify-center shadow-sm transition cursor-pointer"
+            aria-label="Preview Mobile App & QR">
+            <i data-lucide="play" class="w-4 h-4"></i>
+          </button>
+          <button type="button" data-quick-modal="app"
+            class="text-xs font-bold text-forest-900 hover:text-antique-600 underline cursor-pointer">
+            Download the app &amp; view QR
+          </button>
+        </div>
+      </div>
+      <!-- Center: Smartphone Mockup with Image & Text -->
+      <div class="lg:col-span-2 flex justify-center">
+        <div class="w-44 sm:w-48 rounded-[28px] bg-slate-900 p-2 border-4 border-slate-800 shadow-2xl">
+          <div class="w-12 h-1.5 bg-slate-700 rounded-full mx-auto mb-1.5"></div>
+          <div
+            class="rounded-[20px] overflow-hidden bg-slate-950 relative aspect-[9/17] flex flex-col justify-between p-3 text-white">
+            <img src="images/mobile.jpeg" alt="Supreme Court Mobile App"
+              class="absolute inset-0 w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-black/25 to-black/70"></div>
+
+            <div class="relative z-10 text-center pt-1">
+              <div
+                class="w-8 h-8 rounded-full bg-forest-900/90 border border-antique-400 mx-auto flex items-center justify-center text-antique-400">
+                <i data-lucide="scale" class="w-4 h-4"></i>
+              </div>
+              <div class="text-[9px] font-bold tracking-wider uppercase mt-1 drop-shadow">Supreme Court</div>
+              <div class="text-[8px] text-slate-200">Of Pakistan</div>
+            </div>
+
+            <div class="relative z-10 text-center pb-1">
+              <div class="text-[10px] font-bold text-antique-400 uppercase tracking-wider drop-shadow">Justice App</div>
+              <div class="text-[8px] text-slate-200 mt-0.5">Case Status &bull; Cause List</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Right Card: Easy Reach -->
+      <div
+        class="lg:col-span-5 rounded-2xl bg-parchment-50 border border-parchment-200 p-6 sm:p-7 shadow-soft a11y-surface">
+        <h3 class="font-serif font-bold text-2xl sm:text-3xl text-forest-950 urdu-tight">Easy Reach</h3>
+        <p class="text-xs sm:text-sm text-slate-600 mt-3 leading-relaxed a11y-muted">
+          Get all our services easily and quickly via the mobile app, track your transactions, receive instant
+          notifications, and enjoy a smart experience wherever you are.
+        </p>
+        <div class="mt-5 flex items-center gap-2.5 text-forest-900">
+          <i data-lucide="phone-call" class="w-5 h-5 text-forest-800"></i>
+          <span class="text-lg font-extrabold tracking-tight">1818</span>
+          <span class="text-xs text-slate-500 font-medium">Public Helpline</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+  <!-- ===================================================================== -->
+  <!-- 10. DARK FOREST-GREEN MULTI-COLUMN FOOTER & ACCESSIBILITY PANEL       -->
+  <!-- ===================================================================== -->
+  <footer id="footer-section" class="bg-forest-950 text-slate-300 border-t border-forest-800 no-print">
+    <!-- Quick Links Bar -->
+    <div class="bg-forest-900/90 border-b border-forest-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
+        <span class="font-extrabold text-antique-400 uppercase tracking-wider">QUICK LINKS</span>
+        <span class="text-forest-700">|</span>
+        <a href="#case-docket-section" class="hover:text-white transition">Online Case Search</a>
+        <button type="button" data-quick-modal="judgements" class="hover:text-white transition cursor-pointer">Judgement
+          Search</button>
+        <a href="#cause-lists-section" class="hover:text-white transition">Cause List Search</a>
+        <button type="button" data-quick-modal="latest-judgements"
+          class="hover:text-white transition cursor-pointer">Latest Judgements</button>
+        <a href="#updates-section" class="hover:text-white transition">Press Release</a>
+        <button type="button" id="footerOpenAuthBtn"
+          class="hover:text-white transition cursor-pointer">e-Filing</button>
+      </div>
+    </div>
+    <!-- 4-Column Footer Grid -->
+    <div
+      class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-xs">
+      <div>
+        <h4 class="font-bold text-white uppercase tracking-wider pb-2 border-b border-antique-500/40 mb-3">ABOUT &amp;
+          SERVICES</h4>
+        <ul class="space-y-2">
+          <li><button type="button" data-quick-modal="sjc"
+              class="hover:text-antique-400 transition cursor-pointer">Supreme Judicial Council</button></li>
+          <li><button type="button" data-quick-modal="history"
+              class="hover:text-antique-400 transition cursor-pointer">Judicial Commission of Pakistan</button></li>
+          <li><button type="button" data-quick-modal="sops"
+              class="hover:text-antique-400 transition cursor-pointer">National Judicial Policy 2009</button></li>
+          <li><button type="button" data-quick-modal="research"
+              class="hover:text-antique-400 transition cursor-pointer">Conferences</button></li>
+          <li><button type="button" data-quick-modal="disposal"
+              class="hover:text-antique-400 transition cursor-pointer">Fortnightly Disposal Report</button></li>
+          <li><button type="button" data-quick-modal="career"
+              class="hover:text-antique-400 transition cursor-pointer">Law Clerkship Program</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold text-white uppercase tracking-wider pb-2 border-b border-antique-500/40 mb-3">RESOURCES
+        </h4>
+        <ul class="space-y-2">
+          <li><button type="button" data-quick-modal="library"
+              class="hover:text-antique-400 transition cursor-pointer">Library</button></li>
+          <li><button type="button" data-quick-modal="museum"
+              class="hover:text-antique-400 transition cursor-pointer">Museum</button></li>
+          <li><button type="button" data-quick-modal="downloads"
+              class="hover:text-antique-400 transition cursor-pointer">All Downloads</button></li>
+          <li><a href="#updates-section" class="hover:text-antique-400 transition">In the Press</a></li>
+          <li><button type="button" data-quick-modal="videos"
+              class="hover:text-antique-400 transition cursor-pointer">Photo Gallery</button></li>
+          <li><button type="button" data-quick-modal="sops"
+              class="hover:text-antique-400 transition cursor-pointer">Federal and Provincial Code</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold text-white uppercase tracking-wider pb-2 border-b border-antique-500/40 mb-3">INFORMATION
+        </h4>
+        <ul class="space-y-2">
+          <li><button type="button" data-quick-modal="career"
+              class="hover:text-antique-400 transition cursor-pointer">Careers</button></li>
+          <li><button type="button" data-quick-modal="faqs"
+              class="hover:text-antique-400 transition cursor-pointer">Frequently Asked Questions</button></li>
+          <li><button type="button" data-quick-modal="downloads"
+              class="hover:text-antique-400 transition cursor-pointer">Forms</button></li>
+          <li><button type="button" data-quick-modal="history"
+              class="hover:text-antique-400 transition cursor-pointer">75 Years of Judiciary</button></li>
+          <li><a href="#updates-section" class="hover:text-antique-400 transition">Notifications / Circulars</a></li>
+          <li><button type="button" data-quick-modal="roster"
+              class="hover:text-antique-400 transition cursor-pointer">General Adjournments</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold text-white uppercase tracking-wider pb-2 border-b border-antique-500/40 mb-3">SUPREME COURT
+          APP</h4>
+        <p class="text-slate-400 leading-relaxed mb-4">
+          Get your information on the go. Download the official app for case updates, judgments &amp; more.
+        </p>
+        <button type="button" data-quick-modal="app"
+          class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white transition cursor-pointer">
+          <i data-lucide="smartphone" class="w-5 h-5 text-emerald-400"></i>
+          <div class="text-start leading-tight">
+            <div class="text-[9px] uppercase tracking-wider text-slate-400">GET IT ON</div>
+            <div class="text-xs font-bold">Google Play &amp; QR</div>
+          </div>
+        </button>
+      </div>
+    </div>
+    <div
+      class="border-t border-forest-800/80 py-4 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-400">
+      <div>Copyright &copy; 2026 Supreme Court of Pakistan. All Rights Reserved</div>
+      <div class="flex items-center gap-4">
+        <button type="button" data-quick-modal="privacy" class="hover:text-white transition cursor-pointer">Privacy
+          Policy</button>
+        <button type="button" data-quick-modal="terms" class="hover:text-white transition cursor-pointer">Terms of
+          Use</button>
+        <button type="button" data-quick-modal="sitemap"
+          class="hover:text-white transition cursor-pointer">Sitemap</button>
+      </div>
+    </div>
+  </footer>
+  <!-- Persistent Floating "Accessibility" Pill Button -->
+  <div class="fixed bottom-5 end-5 z-[95] no-print">
+    <button id="accessibilityToggleBtn" type="button"
+      class="px-4 py-2.5 rounded-full bg-forest-800 hover:bg-forest-900 text-white border-2 border-antique-500 shadow-2xl flex items-center gap-2 text-xs font-bold transition cursor-pointer">
+      <i data-lucide="accessibility" class="w-4 h-4 text-antique-400"></i>
+      <span>Accessibility</span>
+    </button>
+    <div id="accessibilityPanel"
+      class="hidden absolute bottom-14 end-0 w-72 rounded-2xl bg-white text-slate-900 border border-slate-200 shadow-2xl p-4 space-y-2.5">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-forest-900">Accessibility Tools</span>
+        <button id="closeAccessibilityBtn" type="button" class="text-slate-400 hover:text-slate-700 cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="flex items-center justify-between text-xs">
+        <span class="font-semibold text-slate-700">Font Size Scale</span>
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="fontDecreaseBtn"
+            class="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 font-bold cursor-pointer">A-</button>
+          <span id="fontScaleReadout" class="font-mono text-[11px] text-slate-600">100%</span>
+          <button type="button" id="fontIncreaseBtn"
+            class="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 font-bold cursor-pointer">A+</button>
+        </div>
+      </div>
+      <button type="button" id="toggleHighContrastBtn"
+        class="w-full py-2 px-3 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-800 flex items-center justify-between cursor-pointer">
+        <span>High Contrast Mode</span>
+        <i data-lucide="contrast" class="w-4 h-4 text-forest-900"></i>
+      </button>
+      <button type="button" id="toggleGrayscaleBtn"
+        class="w-full py-2 px-3 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-800 flex items-center justify-between cursor-pointer">
+        <span>Grayscale Mode</span>
+        <i data-lucide="palette" class="w-4 h-4 text-forest-900"></i>
+      </button>
+      <button type="button" id="toggleDyslexiaSpacingBtn"
+        class="w-full py-2 px-3 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-800 flex items-center justify-between cursor-pointer">
+        <span>Dyslexic-Friendly Spacing</span>
+        <i data-lucide="type" class="w-4 h-4 text-forest-900"></i>
+      </button>
+      <button type="button" id="resetAccessibilityBtn"
+        class="w-full py-1.5 rounded-lg bg-forest-900 text-antique-400 text-xs font-bold cursor-pointer">
+        Reset Accessibility
+      </button>
+    </div>
+  </div>
+  <!-- ===================================================================== -->
+  <!-- MODALS: HEARING OUTCOME, CASE DETAIL, SERVICE/CAUSE LIST, ASSISTANT, AUTH -->
+  <!-- ===================================================================== -->
+  <!-- 11a. Record Hearing Outcome Modal -->
+  <div id="hearingModal"
+    class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-slate-950/65 backdrop-blur-[2px]">
+    <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200">
+      <div class="bg-forest-900 text-white px-5 py-4 flex items-center justify-between">
+        <div>
+          <h3 class="text-sm sm:text-base font-bold">Record Hearing Outcome</h3>
+          <p class="text-[11px] text-slate-300">Updates case status, next hearing date, and history in localStorage</p>
+        </div>
+        <button type="button" id="closeHearingModalBtn"
+          class="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-forest-800 cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="hearingForm" class="p-5 space-y-4 text-xs sm:text-sm">
+        <div>
+          <label for="hearingCaseSelect" class="block font-bold text-slate-700 mb-1">Select Case Docket *</label>
+          <select id="hearingCaseSelect" required
+            class="w-full px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-900 font-medium"></select>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="hearingOutcomeSelect" class="block font-bold text-slate-700 mb-1">Hearing Outcome *</label>
+            <select id="hearingOutcomeSelect" required
+              class="w-full px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-900 font-medium">
+              <option value="Adjourned">Adjourned</option>
+              <option value="Fixed for Arguments">Fixed for Arguments</option>
+              <option value="Order Reserved">Order Reserved</option>
+              <option value="Disposed / Judgment Announced">Disposed / Judgment Announced</option>
+            </select>
+          </div>
+          <div>
+            <label for="hearingNextDateInput" class="block font-bold text-slate-700 mb-1">Next Hearing Date *</label>
+            <input id="hearingNextDateInput" type="date" required
+              class="w-full px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-900" />
+          </div>
+        </div>
+        <div>
+          <label for="hearingRemarksInput" class="block font-bold text-slate-700 mb-1">Bench Order / Proceedings Remarks
+            *</label>
+          <textarea id="hearingRemarksInput" rows="3" required
+            class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-900"
+            placeholder="Enter hearing order, adjournment reason, or bench directions..."></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" id="cancelHearingModalBtn"
+            class="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold cursor-pointer">Cancel</button>
+          <button type="submit"
+            class="px-4 py-2 rounded-lg bg-forest-800 hover:bg-forest-900 text-antique-400 font-bold cursor-pointer">Save
+            Outcome</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <!-- 11b. Case Detail Modal -->
+  <div id="caseDetailModal"
+    class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-slate-950/65 backdrop-blur-[2px]">
+    <div class="bg-white rounded-2xl max-w-xl w-full max-h-[88vh] overflow-y-auto shadow-2xl border border-slate-200">
+      <div class="bg-forest-900 text-white px-5 py-4 flex items-center justify-between sticky top-0 z-10">
+        <div>
+          <span id="detailCaseBadge"
+            class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-antique-500/20 text-antique-400 border border-antique-400/40"></span>
+          <h3 id="detailCaseTitle" class="text-sm sm:text-base font-bold mt-1"></h3>
+        </div>
+        <button type="button" id="closeCaseDetailBtn"
+          class="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-forest-800 cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-4 text-xs sm:text-sm">
+        <div id="detailCaseMeta" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        <div>
+          <h4 class="font-bold text-forest-900 mb-2">Hearing History &amp; Orders</h4>
+          <div id="detailCaseHistory" class="space-y-2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- 11c. Universal Service / Cause List / App Preview Modal -->
+  <div id="serviceModal"
+    class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-slate-950/65 backdrop-blur-[2px]">
+    <div class="bg-white rounded-2xl max-w-xl w-full max-h-[88vh] overflow-y-auto shadow-2xl border border-slate-200">
+      <div class="bg-forest-900 text-white px-5 py-4 flex items-center justify-between sticky top-0 z-10">
+        <h3 id="serviceModalTitle" class="text-sm sm:text-base font-bold"></h3>
+        <button type="button" id="closeServiceModalBtn"
+          class="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-forest-800 cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="serviceModalBody" class="p-5 space-y-4 text-xs sm:text-sm text-slate-700"></div>
+    </div>
+  </div>
+  <!-- 11d. Smart Judicial Assistant Modal -->
+  <div id="smartAssistantModal"
+    class="fixed inset-0 z-[103] hidden items-center justify-center p-4 bg-slate-950/65 backdrop-blur-[2px]">
+    <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200">
+      <div class="bg-forest-900 text-white px-5 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="bot" class="w-5 h-5 text-antique-400"></i>
+          <div>
+            <h3 class="text-sm sm:text-base font-bold">Smart Judicial Assistant</h3>
+            <p class="text-[11px] text-slate-300">Ask about SOPs of fixation, eChallan/PSID, cause lists, or case
+              procedures</p>
+          </div>
+        </div>
+        <button type="button" id="closeSmartAssistantBtn"
+          class="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-forest-800 cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-3.5 text-xs sm:text-sm">
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" data-assistant-q="How are urgent cases fixed under SOPs?"
+            class="assistant-chip px-2.5 py-1 rounded-full bg-parchment-100 hover:bg-antique-100 border border-antique-500/40 text-forest-900 text-[11px] font-semibold cursor-pointer">
+            SOPs of Fixation
+          </button>
+          <button type="button" data-assistant-q="How do I generate a 17-digit PSID eChallan?"
+            class="assistant-chip px-2.5 py-1 rounded-full bg-parchment-100 hover:bg-antique-100 border border-antique-500/40 text-forest-900 text-[11px] font-semibold cursor-pointer">
+            17-Digit PSID Fee
+          </button>
+          <button type="button" data-assistant-q="What is the difference between Proposed and Final Cause List?"
+            class="assistant-chip px-2.5 py-1 rounded-full bg-parchment-100 hover:bg-antique-100 border border-antique-500/40 text-forest-900 text-[11px] font-semibold cursor-pointer">
+            Cause List Types
+          </button>
+        </div>
+        <div id="assistantThread"
+          class="max-h-56 overflow-y-auto space-y-2.5 p-3 rounded-xl bg-parchment-50 border border-parchment-200">
+          <div class="p-2.5 rounded-lg bg-white border border-slate-200 text-xs text-slate-700">
+            <strong class="text-forest-900 block mb-0.5">Judicial Assistant</strong>
+            Assalam-o-Alaikum. Ask any question regarding case fixation SOPs, cause lists, PSID fee vouchers, or hearing
+            outcomes.
+          </div>
+        </div>
+        <form id="assistantQueryForm" class="flex gap-2">
+          <input id="assistantQueryInput" type="text" required
+            class="flex-1 px-3 py-2 rounded-lg border border-slate-300 text-xs sm:text-sm"
+            placeholder="Ask a procedural question..." />
+          <button type="submit"
+            class="px-4 py-2 rounded-lg bg-forest-800 hover:bg-forest-900 text-antique-400 font-bold text-xs cursor-pointer">Ask</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <!-- 11e. Login & Sign Up Modal (Role Selector + Strict CNIC 13-Digit & 03 Mobile 11-Digit Validation) -->
+  <div id="authModal"
+    class="fixed inset-0 z-[105] hidden items-center justify-center p-4 bg-slate-950/65 backdrop-blur-[2px]">
+    <div class="bg-white rounded-2xl max-w-md w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-200">
+      <div class="bg-forest-900 text-white px-5 py-4 flex items-center justify-between">
+        <div>
+          <h3 id="authModalHeading" class="text-sm sm:text-base font-bold">Advocate &amp; Litigant Portal</h3>
+          <p class="text-[11px] text-slate-300">Supreme Court &amp; Judicial Case Management</p>
+        </div>
+        <button type="button" id="closeAuthModalBtn"
+          class="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-forest-800 cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <!-- Role Selector -->
+      <div class="px-5 pt-4">
+        <label for="portalRoleSelect" class="block text-xs font-bold text-slate-700 mb-1">Select Portal Role</label>
+        <select id="portalRoleSelect"
+          class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-parchment-50 text-xs sm:text-sm font-bold text-forest-950">
+          <option value="Advocate">Advocate</option>
+          <option value="Litigant">Litigant</option>
+          <option value="Court Registrar">Court Registrar</option>
+        </select>
+      </div>
+      <div class="grid grid-cols-2 gap-1.5 p-1.5 bg-slate-100 mx-5 mt-3 rounded-xl">
+        <button type="button" id="authTabLogin"
+          class="py-2 rounded-lg text-xs font-bold bg-forest-900 text-antique-400 cursor-pointer">Login</button>
+        <button type="button" id="authTabSignup"
+          class="py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-forest-900 cursor-pointer">Sign Up</button>
+      </div>
+      <!-- Login Form -->
+      <form id="portalLoginForm" class="p-5 space-y-3.5 text-xs sm:text-sm" novalidate>
+        <div>
+          <label for="loginEmailField" class="block font-bold text-slate-700 mb-1">Email Address *</label>
+          <input id="loginEmailField" type="email" required
+            class="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-slate-900"
+            placeholder="advocate@scp.gov.pk" />
+          <p id="loginEmailErr" class="text-xs text-rose-600 mt-1 hidden"></p>
+        </div>
+        <div>
+          <label for="loginPasswordField" class="block font-bold text-slate-700 mb-1">Password *</label>
+          <div class="relative">
+            <input id="loginPasswordField" type="password" required
+              class="w-full ps-3 pe-10 py-2.5 rounded-lg border border-slate-300 text-slate-900"
+              placeholder="••••••••" />
+            <button type="button" data-pw-target="loginPasswordField"
+              class="pw-toggle-btn absolute end-2.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-forest-900 cursor-pointer">
+              <i data-lucide="eye" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <p id="loginPasswordErr" class="text-xs text-rose-600 mt-1 hidden"></p>
+        </div>
+        <button type="submit"
+          class="w-full py-2.5 rounded-lg bg-forest-800 hover:bg-forest-900 text-antique-400 font-bold cursor-pointer">Sign
+          In</button>
+      </form>
+      <!-- Sign Up Form -->
+      <form id="portalSignupForm" class="p-5 space-y-3 text-xs sm:text-sm hidden" novalidate>
+        <div>
+          <label for="signupFullNameField" class="block font-bold text-slate-700 mb-1">Full Name *</label>
+          <input id="signupFullNameField" type="text" required
+            class="w-full px-3 py-2 rounded-lg border border-slate-300 text-slate-900" placeholder="Adv. Usman Tariq" />
+          <p id="signupNameErr" class="text-xs text-rose-600 mt-1 hidden"></p>
+        </div>
+        <div>
+          <label for="signupCnicField" class="block font-bold text-slate-700 mb-1">CNIC (13 Numeric Digits Only)
+            *</label>
+          <input id="signupCnicField" type="text" inputmode="numeric" maxlength="13" required
+            class="w-full px-3 py-2 rounded-lg border border-slate-300 text-slate-900 font-mono"
+            placeholder="3520298765432" />
+          <p id="signupCnicErr" class="text-xs text-rose-600 mt-1 hidden"></p>
+        </div>
+        <div>
+          <label for="signupPhoneField" class="block font-bold text-slate-700 mb-1">Mobile Number (11 Digits Starting
+            with 03) *</label>
+          <input id="signupPhoneField" type="tel" inputmode="numeric" maxlength="11" required
+            class="w-full px-3 py-2 rounded-lg border border-slate-300 text-slate-900 font-mono"
+            placeholder="03001234567" />
+          <p id="signupPhoneErr" class="text-xs text-rose-600 mt-1 hidden"></p>
+        </div>
+        <div>
+          <label for="signupEmailField" class="block font-bold text-slate-700 mb-1">Email Address *</label>
+          <input id="signupEmailField" type="email" required
+            class="w-full px-3 py-2 rounded-lg border border-slate-300 text-slate-900"
+            placeholder="usman.adv@example.pk" />
+          <p id="signupEmailErr" class="text-xs text-rose-600 mt-1 hidden"></p>
+        </div>
+        <div>
+          <label for="signupPasswordField" class="block font-bold text-slate-700 mb-1">Password (Min. 6 Characters)
+            *</label>
+          <div class="relative">
+            <input id="signupPasswordField" type="password" required
+              class="w-full ps-3 pe-10 py-2 rounded-lg border border-slate-300 text-slate-900"
+              placeholder="Create password" />
+            <button type="button" data-pw-target="signupPasswordField"
+              class="pw-toggle-btn absolute end-2.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-forest-900 cursor-pointer">
+              <i data-lucide="eye" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <p id="signupPasswordErr" class="text-xs text-rose-600 mt-1 hidden"></p>
+        </div>
+        <div>
+          <label for="signupConfirmPasswordField" class="block font-bold text-slate-700 mb-1">Confirm Password *</label>
+          <div class="relative">
+            <input id="signupConfirmPasswordField" type="password" required
+              class="w-full ps-3 pe-10 py-2 rounded-lg border border-slate-300 text-slate-900"
+              placeholder="Re-enter password" />
+            <button type="button" data-pw-target="signupConfirmPasswordField"
+              class="pw-toggle-btn absolute end-2.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-forest-900 cursor-pointer">
+              <i data-lucide="eye" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <p id="signupConfirmPasswordErr" class="text-xs text-rose-600 mt-1 hidden"></p>
+        </div>
+        <button type="submit"
+          class="w-full py-2.5 rounded-lg bg-antique-500 hover:bg-antique-400 text-forest-950 font-bold cursor-pointer">Create
+          Account</button>
+      </form>
+    </div>
+  </div>
+  <!-- ===================================================================== -->
+  <!-- VANILLA JAVASCRIPT APPLICATION STATE, PERSISTENCE & INTERACTIVITY   -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+      const KEYS = {
+        CASES: 'scp_cms_cases_v3',
+        LANG: 'scp_cms_lang_v3',
+        USER: 'scp_cms_user_v3',
+      };
+      const INITIAL_CASES = [
+        {
+          caseNumber: 'C.P.L.A.-1094/2026',
+          title: 'Federation of Pakistan vs. National Telecom Authority & Others',
+          court: 'Supreme Court of Pakistan',
+          bench: '3-Member Constitutional Bench',
+          advocate: 'Adv. Makhdoom Ali Khan',
+          nextHearingDate: '2026-11-24',
+          status: 'Reserved',
+          history: [
+            { date: '2026-11-10', outcome: 'Fixed for Arguments', remarks: 'Written submissions filed by respondents.' },
+            { date: '2026-11-19', outcome: 'Order Reserved', remarks: 'Concluding arguments heard; order reserved.' },
+          ],
+        },
+        {
+          caseNumber: 'W.P.-4812/2026',
+          title: 'Zafar Iqbal vs. Province of Punjab & Board of Revenue',
+          court: 'Lahore High Court',
+          bench: 'Division Bench Lahore',
+          advocate: 'Adv. Salman Akram Raja',
+          nextHearingDate: '2026-11-23',
+          status: 'In Hearing',
+          history: [
+            { date: '2026-11-18', outcome: 'Fixed for Arguments', remarks: 'Certified revenue record examined.' },
+          ],
+        },
+        {
+          caseNumber: 'W.P.-7731/2026',
+          title: 'Sadia Kamran vs. Capital Development Authority (CDA)',
+          court: 'Islamabad High Court',
+          bench: 'Single Bench Islamabad',
+          advocate: 'Adv. Zainab Janjua',
+          nextHearingDate: '2026-11-25',
+          status: 'Scheduled',
+          history: [
+            { date: '2026-11-12', outcome: 'Fixed for Arguments', remarks: 'Status quo maintained till next hearing.' },
+          ],
+        },
+        {
+          caseNumber: 'C.S.-3309/2026',
+          title: 'Muhammad Bilal vs. Nadeem Ahmed (Civil Recovery Suit)',
+          court: 'District & Sessions Court',
+          bench: 'Addl. District & Sessions Judge',
+          advocate: 'Adv. Kashif Mehmood',
+          nextHearingDate: '2026-12-01',
+          status: 'Adjourned',
+          history: [
+            { date: '2026-11-17', outcome: 'Adjourned', remarks: 'Adjourned on request of counsel.' },
+          ],
+        },
+      ];
+      const REGISTRIES = [
+        { id: 'isb', label: 'Principal Seat Islamabad', info: 'Principal Seat Islamabad — Constitution Avenue, Sector G-5/2, Islamabad.' },
+        { id: 'lhr', label: 'Lahore Registry', info: 'Lahore Registry — Shahrah-e-Quaid-e-Azam (The Mall), Lahore.' },
+        { id: 'khi', label: 'Karachi Registry', info: 'Karachi Registry — Abdullah Haroon Road, Saddar, Karachi.' },
+        { id: 'psh', label: 'Peshawar Registry', info: 'Peshawar Registry — Khyber Road, Peshawar.' },
+        { id: 'qta', label: 'Quetta Registry', info: 'Quetta Registry — Zarghoon Road, Quetta.' },
+      ];
+      const CAUSE_LIST_DOCS = {
+        'proposed-7': {
+          title: 'Proposed Cause List - 7 (23-Nov-2026 To 18-Dec-2026)',
+          category: 'Monthly Proposed Cause List',
+          entries: [
+            { item: 'Item 01', caseNo: 'C.P.L.A.-1094/2026', bench: 'Constitutional Bench I', party: 'Federation of Pakistan vs. PTA' },
+            { item: 'Item 02', caseNo: 'C.A.-418/2026', bench: 'Bench II', party: 'Tariq Mahmood vs. Province of Sindh' },
+          ],
+        },
+        'final-46': {
+          title: 'Final Cause List - 46 (16-Nov-2026 To 20-Nov-2026) (Revised)',
+          category: 'Weekly Final Cause List',
+          entries: [
+            { item: 'Item 01', caseNo: 'C.P.L.A.-1094/2026', bench: '3-Member Bench', party: 'Federation of Pakistan vs. NTA & Others' },
+            { item: 'Item 04', caseNo: 'C.R.P.-88/2026', bench: 'Bench III', party: 'Dr. Naveed Qureshi vs. Federation' },
+          ],
+        },
+        'final-30l': {
+          title: 'Final Cause List - 30-L (16-Nov-2026 To 20-Nov-2026)',
+          category: 'Weekly Cause List — Lahore Registry',
+          entries: [
+            { item: 'Item 01', caseNo: 'C.P.L.A.-902L/2026', bench: 'Lahore Bench', party: 'Zafar Iqbal vs. Province of Punjab' },
+          ],
+        },
+        'delist-4': {
+          title: 'Delisting Notice - Bench IV (20-Nov-2026)',
+          category: 'De-Listing Notice',
+          entries: [
+            { item: 'Notice 01', caseNo: 'C.M.A.-512/2026', bench: 'Bench IV', party: 'De-listed due to joint adjournment application.' },
+          ],
+        },
+      };
+      const UPDATES_DATA = {
+        'Press Release': [
+          { date: '19 November 2026', text: 'SUPREME COURT OF PAKISTAN INTRODUCES ADVOCATE PORTAL TO FACILITATE ONLINE ACCESS TO JUDICIAL SERVICES FOR LAWYERS' },
+          { date: '15 November 2026', text: 'NEW HORIZONS FOR THE DISTRICT JUDICIARY: CHIEF JUSTICE OF PAKISTAN BRIEFS 25 TOP-PERFORMING JUDICIAL OFFICERS AHEAD OF JUDICIAL EXCHANGE VISIT TO CHINA' },
+          { date: '13 November 2026', text: 'Chief Justice Reviews Establishment of Women Facilitation Centres' },
+          { date: '12 November 2026', text: 'Chief Justice Consults Bar Representatives on E-Filing Pilot' },
+          { date: '11 November 2026', text: 'SUPREME COURT PAYS TRIBUTE TO JUSTICE JAMAL KHAN MANDOKHAIL AT FULL COURT REFERENCE' },
+        ],
+        'Notices/Circulars': [
+          { date: '18 November 2026', text: 'Circular No. 14/2026: Revised SOPs for Urgent Fixation & E-Filing of Paperbooks' },
+          { date: '14 November 2026', text: 'Notice regarding sitting roster of benches at Principal Seat Islamabad and Branch Registries' },
+        ],
+        'Judgements': [
+          { date: '19 November 2026', text: 'Constitutional Bench Judgment on Fundamental Rights & Administrative Due Process (PLD 2026 SC)' },
+          { date: '16 November 2026', text: 'Judgment on Appellate Jurisdiction, Limitation & Procedural Fairness' },
+        ],
+        'Tenders': [
+          { date: '17 November 2026', text: 'Tender Notice: Enterprise Document Digitization & Courtroom Audio-Visual Upgrade' },
+        ],
+        'Career': [
+          { date: '15 November 2026', text: 'Applications Invited for Law Clerkship Program & IT Research Associates' },
+        ],
+      };
+      const JUDGES_LIST = [
+        { name: 'Mr. Justice Shahid Waheed', img: 'images/Mr. Justice Shahid Waheed.jpeg', bio: 'Born on December 25, 1966. Elevated to the Supreme Court with extensive constitutional and commercial jurisprudence experience.' },
+        { name: 'Mr. Justice Irfan Saadat Khan', img: 'images/Mr. Justice Irfan Saadat Khan.jpg', bio: 'Justice Khan was elevated as a Judge of the High Court on 25th September 2009 and subsequently to the Supreme Court of Pakistan.' },
+        { name: 'Mr. Justice Naeem Akhtar Afghan', img: 'images/Mr. Justice Naeem Akhtar Afghan.jpeg', bio: 'Justice Naeem Akhtar Afghan was born on 29th of June, 1963. Former Chief Justice of High Court of Balochistan.' },
+        { name: 'Mr. Justice Ayesha A. Malik', img: 'images/Mrs. Justice Ayesha A. Malik.jpg', bio: 'Senior Puisne / Supreme Court Judge recognized for landmark judgments in commercial, corporate, and women rights law.' },
+        { name: 'Mr. Justice Munib Akhtar', img: 'images/Mr. Justice Munib Akhtar.jpg', bio: 'Distinguished jurist of the Supreme Court of Pakistan known for deeply reasoned constitutional opinions.' },
+      ];
+      const PUBLIC_SERVICE_ROWS = [
+        { label: 'Cause List Search', modal: 'causelist' },
+        { label: 'e-Display Board', modal: 'displayboard' },
+        { label: 'Overseas Litigant Facilitation Cell', modal: 'overseas' },
+        { label: 'Roster of Sittings', modal: 'roster' },
+        { label: 'Museum', modal: 'museum' },
+        { label: 'e-Feedback Suggestion', modal: 'feedback' },
+        { label: 'Streaming Link', modal: 'videolink' },
+        { label: 'Fortnightly Disposal Report', modal: 'disposal' },
+        { label: 'Library Portal', modal: 'library' },
+      ];
+      const HERO_SLIDES = [
+        {
+          tag: 'Constitutional & Digital Justice',
+          title: 'JOURNEY THROUGH REFORM & INNOVATION',
+          desc: 'Advancing transparent case fixation, paperless e-filing, real-time cause lists, and citizen-centric facilitation across the apex and appellate courts of Pakistan.',
+        },
+        {
+          tag: 'Citizen & Advocate Access',
+          title: 'SWIFT ACCESS TO JUSTICE FOR ALL',
+          desc: 'Track case statuses, generate 17-digit PSID e-Challans, inspect weekly cause lists, and access judgments seamlessly online.',
+        },
+      ];
+      const I18N = {
+        en: {
+          utilAntiCorruption: 'Anti-Corruption Hotline',
+          utilOverseas: 'Overseas Litigant Facilitation Cell',
+          utilCauseList: 'Cause List',
+          utilNewsletter: 'Newsletter',
+          utilVideoLink: 'Video Link',
+          utilDownloads: 'Downloads',
+          courtHeaderMain: 'Supreme Court',
+          courtHeaderSub: 'Of Pakistan',
+          globalSearchPlaceholder: 'Search cases, judgements, notices...',
+          advocatePortalBtn: 'Advocate Portal',
+          publicHelpline: 'Public Helpline',
+          getAppBtn: 'Get App',
+          logoutLabel: 'Logout',
+          navAbout: 'About',
+          navJudges: 'Judges',
+          navCaseMgmt: 'Case Management',
+          navLibrary: 'Library',
+          navMuseum: 'Museum',
+          navResearch: 'Research Centre',
+          navPress: 'Press Release',
+          navMedia: 'Media Gallery',
+          navPublicPortal: 'Public Portal',
+          navContact: 'Contact Us',
+          navAdminPanel: 'Admin Panel',
+          navAdvocatePortal: 'Advocate / Citizen Portal',
+          recordHearingShort: 'Record Hearing',
+          heroCourtSubtitle: 'SUPREME COURT OF PAKISTAN',
+          registrySelectorLabel: 'Select Bench / Registry',
+          exploreDocketBtn: 'Search Case Docket',
+          statOpeningLabel: 'OPENING PENDENCY',
+          statInstitutionLabel: 'INSTITUTION',
+          statDisposalLabel: 'DISPOSAL',
+          statClosingLabel: 'CLOSING PENDENCY',
+          pendencyFootnote: 'Pendency before transfer of cases to FCC on 13-11-2025: 56,608 • Total cases transferred to FCC: 22,200',
+          importantTag: 'IMPORTANT',
+          quickActionsHeading: 'QUICK ACTIONS',
+          quickActionsSub: 'Click any judicial service card to open interactive details or tools',
+          announcementsTitle: 'Important Announcements',
+          latestUpdatesTitle: 'Latest Updates',
+          docketTitle: 'Court Case Management & Cause Docket',
+          docketDesc: 'Search/filter cases by case number, party, bench, or status; inspect hearing history; record outcomes',
+          recordOutcomeBtn: 'Record Hearing Outcome',
+          publicServicesTitle: 'Public Services',
+          causeListsHeading: 'Cause Lists',
+          honorableJudgesHeading: 'Honorable Judges',
+        },
+        ur: {
+          utilAntiCorruption: 'اینٹی کرپشن ہیلپ لائن',
+          utilOverseas: 'اوورسیز سائلین سہولت سیل',
+          utilCauseList: 'کاز لسٹ',
+          utilNewsletter: 'نیوز لیٹر',
+          utilVideoLink: 'ویڈیو لنک',
+          utilDownloads: 'ڈاؤن لوڈز',
+          courtHeaderMain: 'سپریم کورٹ',
+          courtHeaderSub: 'آف پاکستان',
+          globalSearchPlaceholder: 'مقدمات، فیصلے، نوٹسز تلاش کریں...',
+          advocatePortalBtn: 'ایڈووکیٹ پورٹل',
+          publicHelpline: 'پبلک ہیلپ لائن',
+          getAppBtn: 'ایپ حاصل کریں',
+          logoutLabel: 'لاگ آؤٹ',
+          navAbout: 'تعارف',
+          navJudges: 'فاضل ججز',
+          navCaseMgmt: 'مقدمات کا نظام',
+          navLibrary: 'لائبریری',
+          navMuseum: 'میوزیم',
+          navResearch: 'ریسرچ سنٹر',
+          navPress: 'پریس ریلیز',
+          navMedia: 'میڈیا گیلری',
+          navPublicPortal: 'عوامی پورٹل',
+          navContact: 'رابطہ کریں',
+          recordHearingShort: 'سماعت درج کریں',
+          heroCourtSubtitle: 'سپریم کورٹ آف پاکستان',
+          registrySelectorLabel: 'بینچ / رجسٹری منتخب کریں',
+          exploreDocketBtn: 'مقدمات تلاش کریں',
+          statOpeningLabel: 'ابتدائی زیر التواء مقدمات',
+          statInstitutionLabel: 'نئے دائر مقدمات',
+          statDisposalLabel: 'نمٹائے گئے مقدمات',
+          statClosingLabel: 'موجودہ زیر التواء مقدمات',
+          pendencyFootnote: 'ایف سی سی کو منتقلی سے قبل زیر التواء مقدمات (13-11-2025): 56,608 • کل منتقل شدہ مقدمات: 22,200',
+          importantTag: 'اہم اطلاع',
+          quickActionsHeading: 'فوری خدمات',
+          quickActionsSub: 'کسی بھی عدالتی سہولت کے کارڈ پر کلک کریں',
+          announcementsTitle: 'اہم اعلانات',
+          latestUpdatesTitle: 'تازہ ترین اپڈیٹس',
+          docketTitle: 'عدالتی مقدمات کا ریکارڈ اور کاز لسٹ',
+          docketDesc: 'مقدمہ نمبر، فریق، بینچ یا اسٹیٹس سے تلاش کریں اور سماعت کا نتیجہ درج کریں',
+          recordOutcomeBtn: 'سماعت کا نتیجہ درج کریں',
+          publicServicesTitle: 'عوامی خدمات',
+          causeListsHeading: 'کاز لسٹس',
+          honorableJudgesHeading: 'فاضل ججز صاحبان',
+        },
+      };
+      const appState = {
+        cases: loadCases(),
+        lang: localStorage.getItem(KEYS.LANG) || 'en',
+        user: loadUser(),
+        activeUpdateTab: 'Press Release',
+        heroSlideIndex: 0,
+        activeRegistryId: 'isb',
+        judgesOffset: 0,
+        fontScale: 1,
+      };
+      function refreshIcons() {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      }
+      function loadCases() {
+        try {
+          const raw = localStorage.getItem(KEYS.CASES);
+          if (!raw) {
+            localStorage.setItem(KEYS.CASES, JSON.stringify(INITIAL_CASES));
+            return structuredClone(INITIAL_CASES);
+          }
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) && parsed.length ? parsed : structuredClone(INITIAL_CASES);
+        } catch (_) {
+          return structuredClone(INITIAL_CASES);
+        }
+      }
+      function persistCases() {
+        try {
+          localStorage.setItem(KEYS.CASES, JSON.stringify(appState.cases));
+        } catch (_) { }
+      }
+      function loadUser() {
+        try {
+          const raw = localStorage.getItem(KEYS.USER);
+          return raw ? JSON.parse(raw) : null;
+        } catch (_) {
+          return null;
+        }
+      }
+      function persistUser(user) {
+        try {
+          if (user) localStorage.setItem(KEYS.USER, JSON.stringify(user));
+          else localStorage.removeItem(KEYS.USER);
+        } catch (_) { }
+      }
+      function esc(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+      function showToast(msg, kind = 'info') {
+        const container = document.getElementById('toastContainer');
+        if (!container) return;
+        const palette = {
+          success: 'bg-forest-900 text-white border-emerald-400',
+          error: 'bg-rose-950 text-rose-100 border-rose-500',
+          info: 'bg-forest-950 text-white border-antique-500',
+        };
+        const el = document.createElement('div');
+        el.className = `pointer-events-auto px-4 py-2.5 rounded-xl border shadow-xl text-xs font-semibold flex items-center gap-2 transition ${palette[kind] || palette.info}`;
+        el.innerHTML = `<i data-lucide="info" class="w-4 h-4 text-antique-400 shrink-0"></i><span>${esc(msg)}</span>`;
+        container.appendChild(el);
+        refreshIcons();
+        setTimeout(() => {
+          el.classList.add('opacity-0');
+          setTimeout(() => el.remove(), 250);
+        }, 3000);
+      }
+      function setLanguage(lang) {
+        appState.lang = lang === 'ur' ? 'ur' : 'en';
+        localStorage.setItem(KEYS.LANG, appState.lang);
+        document.documentElement.lang = appState.lang;
+        document.documentElement.dir = appState.lang === 'ur' ? 'rtl' : 'ltr';
+        const dict = I18N[appState.lang];
+        document.querySelectorAll('[data-i18n]').forEach((node) => {
+          const key = node.getAttribute('data-i18n');
+          if (dict[key]) node.textContent = dict[key];
+        });
+        document.querySelectorAll('[data-i18n-placeholder]').forEach((node) => {
+          const key = node.getAttribute('data-i18n-placeholder');
+          if (dict[key]) node.setAttribute('placeholder', dict[key]);
+        });
+        document.getElementById('langToggleLabel').textContent = appState.lang === 'en' ? 'اردو' : 'English';
+        renderHeroSlide();
+      }
+      function updateClock() {
+        const clockEl = document.getElementById('liveClockDisplay');
+        if (!clockEl) return;
+        const now = new Date();
+        const pktTime = now.toLocaleTimeString('en-US', {
+          timeZone: 'Asia/Karachi',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: true,
+        });
+        clockEl.textContent = `${pktTime} PKT`;
+      }
+      function renderHeroSlide() {
+        const slide = HERO_SLIDES[appState.heroSlideIndex % HERO_SLIDES.length];
+        document.getElementById('heroSlideTag').textContent = slide.tag;
+        document.getElementById('heroMainTitle').textContent = slide.title;
+        document.getElementById('heroSlideDesc').textContent = slide.desc;
+      }
+      function renderRegistryPills() {
+        const container = document.getElementById('registryPillsContainer');
+        const infoEl = document.getElementById('registryActiveInfo');
+        container.innerHTML = REGISTRIES.map((reg) => {
+          const active = reg.id === appState.activeRegistryId;
+          return `
+            <button
+              type="button"
+              data-registry-id="${esc(reg.id)}"
+              class="px-2.5 py-1 rounded-full text-[11px] font-bold transition cursor-pointer border ${active
+              ? 'bg-forest-800 text-antique-400 border-forest-900 shadow-sm'
+              : 'bg-white/90 hover:bg-parchment-100 text-forest-950 border-antique-500/40'
+            }"
+            >
+              ${esc(reg.label)}
+            </button>
+          `;
+        }).join('');
+        const current = REGISTRIES.find((r) => r.id === appState.activeRegistryId) || REGISTRIES[0];
+        infoEl.textContent = current.info;
+        container.querySelectorAll('button[data-registry-id]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            appState.activeRegistryId = btn.getAttribute('data-registry-id');
+            renderRegistryPills();
+            const picked = REGISTRIES.find((r) => r.id === appState.activeRegistryId);
+            if (picked) showToast(`Selected ${picked.label}`, 'info');
+          });
+        });
+      }
+      function renderUpdatesList() {
+        const container = document.getElementById('updatesListContainer');
+        const countEl = document.getElementById('updatesCategoryCount');
+        const filterText = (document.getElementById('updatesFilterInput').value || '').trim().toLowerCase();
+        const rawItems = UPDATES_DATA[appState.activeUpdateTab] || [];
+        const items = filterText
+          ? rawItems.filter((it) => it.text.toLowerCase().includes(filterText) || it.date.toLowerCase().includes(filterText))
+          : rawItems;
+        countEl.textContent = `${items.length} of ${rawItems.length} in ${appState.activeUpdateTab}`;
+        if (!items.length) {
+          container.innerHTML = `<div class="p-6 text-center text-xs text-slate-500">No updates match "${esc(filterText)}" in ${esc(appState.activeUpdateTab)}.</div>`;
+          return;
+        }
+        container.innerHTML = items
+          .map(
+            (item, idx) => `
+              <button type="button" data-update-idx="${idx}" class="update-row-btn w-full text-start p-3.5 sm:px-4 hover:bg-parchment-50 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3.5 transition cursor-pointer">
+                <span class="px-2.5 py-1 rounded bg-forest-900 text-white font-mono text-[11px] font-bold shrink-0 self-start sm:self-center">
+                  ${esc(item.date)}
+                </span>
+                <span class="text-xs font-bold text-forest-950 uppercase leading-snug flex-1">${esc(item.text)}</span>
+                <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 hidden sm:inline shrink-0"></i>
+              </button>
+            `
+          )
+          .join('');
+        refreshIcons();
+        container.querySelectorAll('.update-row-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const targetItem = items[Number(btn.getAttribute('data-update-idx'))];
+            if (!targetItem) return;
+            openServiceModal(
+              `${appState.activeUpdateTab} — ${targetItem.date}`,
+              `
+                <div class="p-4 rounded-xl bg-parchment-50 border border-antique-500/40 space-y-2.5">
+                  <div class="text-xs font-bold text-antique-600 uppercase">${esc(targetItem.date)} &bull; ${esc(appState.activeUpdateTab)}</div>
+                  <h4 class="font-bold text-forest-950 text-sm sm:text-base leading-snug">${esc(targetItem.text)}</h4>
+                  <p class="text-xs text-slate-600 leading-relaxed">
+                    Issued by the Public Information &amp; Registrar Office, Supreme Court of Pakistan. Advocates and litigants may consult the Cause List or Case Docket for related proceedings.
+                  </p>
+                </div>
+              `
+            );
+          });
+        });
+      }
+      function renderPublicServicesRows() {
+        const listEl = document.getElementById('publicServicesList');
+        listEl.innerHTML = PUBLIC_SERVICE_ROWS.map(
+          (row) => `
+            <li>
+              <button type="button" data-quick-modal="${esc(row.modal)}" class="w-full px-4 py-2.5 flex items-center justify-between hover:bg-parchment-50 hover:text-forest-900 transition cursor-pointer text-start">
+                <span class="inline-flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-antique-500"></span>
+                  <span>${esc(row.label)}</span>
+                </span>
+                <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-400"></i>
+              </button>
+            </li>
+          `
+        ).join('');
+        refreshIcons();
+        listEl.querySelectorAll('button[data-quick-modal]').forEach((btn) => {
+          btn.addEventListener('click', () => handleQuickModal(btn.getAttribute('data-quick-modal')));
+        });
+      }
+      function getStatusPill(status) {
+        const map = {
+          Reserved: 'bg-purple-100 text-purple-900 border border-purple-300',
+          'In Hearing': 'bg-amber-100 text-amber-900 border border-amber-300',
+          Adjourned: 'bg-rose-100 text-rose-900 border border-rose-300',
+          Scheduled: 'bg-emerald-100 text-emerald-900 border border-emerald-300',
+          Disposed: 'bg-slate-200 text-slate-900 border border-slate-400',
+        };
+        return map[status] || 'bg-slate-100 text-slate-800 border border-slate-300';
+      }
+      function renderDocketTable() {
+        const tbody = document.getElementById('docketTableBody');
+        const q = (document.getElementById('docketFilterSearch').value || '').trim().toLowerCase();
+        const benchQ = (document.getElementById('docketBenchFilter').value || '').trim().toLowerCase();
+        const courtVal = document.getElementById('docketCourtFilter').value;
+        const statusVal = document.getElementById('docketStatusFilter').value;
+        const filtered = appState.cases.filter((c) => {
+          const matchCourt = courtVal === 'ALL' || c.court === courtVal;
+          const matchStatus = statusVal === 'ALL' || c.status === statusVal;
+          const matchBench = !benchQ || (c.bench || '').toLowerCase().includes(benchQ);
+          const matchQ =
+            !q ||
+            c.caseNumber.toLowerCase().includes(q) ||
+            c.title.toLowerCase().includes(q) ||
+            c.advocate.toLowerCase().includes(q) ||
+            c.court.toLowerCase().includes(q);
+          return matchCourt && matchStatus && matchBench && matchQ;
+        });
+        if (!filtered.length) {
+          tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-500 text-xs">No matching cases found for the active filters.</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = filtered
+          .map(
+            (c) => `
+              <tr data-docket-case="${esc(c.caseNumber)}" class="hover:bg-parchment-50 transition cursor-pointer">
+                <td class="py-3 px-3.5 font-mono text-xs font-bold text-forest-900 whitespace-nowrap">${esc(c.caseNumber)}</td>
+                <td class="py-3 px-3.5">
+                  <div class="font-bold text-forest-950 line-clamp-1">${esc(c.title)}</div>
+                  <div class="text-[11px] text-slate-500">${esc(c.court)} &bull; <span class="font-semibold text-forest-800">${esc(c.bench)}</span></div>
+                </td>
+                <td class="py-3 px-3.5 text-xs font-medium text-slate-700 whitespace-nowrap">${esc(c.advocate)}</td>
+                <td class="py-3 px-3.5 text-xs font-semibold text-slate-800 tabular-nums whitespace-nowrap">${esc(c.nextHearingDate)}</td>
+                <td class="py-3 px-3.5 whitespace-nowrap">
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${getStatusPill(c.status)}">${esc(c.status)}</span>
+                </td>
+                <td class="py-3 px-3.5 text-end whitespace-nowrap" onclick="event.stopPropagation()">
+                  <button type="button" data-edit-outcome="${esc(c.caseNumber)}" class="edit-outcome-btn px-2.5 py-1 rounded bg-antique-500/25 hover:bg-antique-500 text-forest-950 text-xs font-bold transition cursor-pointer">
+                    Record Result
+                  </button>
+                </td>
+              </tr>
+            `
+          )
+          .join('');
+        tbody.querySelectorAll('tr[data-docket-case]').forEach((tr) => {
+          tr.addEventListener('click', () => openCaseDetail(tr.getAttribute('data-docket-case')));
+        });
+        tbody.querySelectorAll('.edit-outcome-btn').forEach((btn) => {
+          btn.addEventListener('click', () => openHearingModal(btn.getAttribute('data-edit-outcome')));
+        });
+      }
+      function openCaseDetail(caseNumber) {
+        const c = appState.cases.find((item) => item.caseNumber === caseNumber);
+        if (!c) return;
+        document.getElementById('detailCaseBadge').textContent = c.caseNumber;
+        document.getElementById('detailCaseTitle').textContent = c.title;
+        document.getElementById('detailCaseMeta').innerHTML = `
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200"><span class="text-[11px] text-slate-500 block">Court</span><strong>${esc(c.court)}</strong></div>
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200"><span class="text-[11px] text-slate-500 block">Bench</span><strong>${esc(c.bench)}</strong></div>
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200"><span class="text-[11px] text-slate-500 block">Advocate</span><strong>${esc(c.advocate)}</strong></div>
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200"><span class="text-[11px] text-slate-500 block">Next Hearing</span><strong>${esc(c.nextHearingDate)} (${esc(c.status)})</strong></div>
+        `;
+        const hist = Array.isArray(c.history) ? [...c.history].reverse() : [];
+        document.getElementById('detailCaseHistory').innerHTML = hist
+          .map(
+            (h) => `
+              <div class="p-3 rounded-lg bg-parchment-50 border border-parchment-200">
+                <div class="flex justify-between text-xs"><strong class="text-forest-900">${esc(h.outcome)}</strong><span class="font-mono text-slate-500">${esc(h.date)}</span></div>
+                <p class="text-xs text-slate-700 mt-1">${esc(h.remarks)}</p>
+              </div>
+            `
+          )
+          .join('');
+        const modal = document.getElementById('caseDetailModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+      function openHearingModal(preselectedCase = null) {
+        const sel = document.getElementById('hearingCaseSelect');
+        sel.innerHTML = appState.cases
+          .map((c) => `<option value="${esc(c.caseNumber)}">${esc(c.caseNumber)} — ${esc(c.title)}</option>`)
+          .join('');
+        if (preselectedCase && appState.cases.some((c) => c.caseNumber === preselectedCase)) {
+          sel.value = preselectedCase;
+        }
+        const dt = document.getElementById('hearingNextDateInput');
+        if (!dt.value) {
+          const next = new Date();
+          next.setDate(next.getDate() + 7);
+          dt.value = next.toISOString().split('T')[0];
+        }
+        document.getElementById('hearingRemarksInput').value = '';
+        const modal = document.getElementById('hearingModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+      function closeHearingModal() {
+        const modal = document.getElementById('hearingModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+      function outcomeToStatus(outcome) {
+        if (outcome === 'Adjourned') return 'Adjourned';
+        if (outcome === 'Order Reserved') return 'Reserved';
+        if (outcome === 'Fixed for Arguments') return 'In Hearing';
+        if (outcome === 'Disposed / Judgment Announced') return 'Disposed';
+        return 'Scheduled';
+      }
+      function renderJudgesCarousel() {
+        const grid = document.getElementById('judgesCarouselGrid');
+        const visible = [];
+        for (let i = 0; i < 3; i++) {
+          visible.push(JUDGES_LIST[(appState.judgesOffset + i) % JUDGES_LIST.length]);
+        }
+        grid.innerHTML = visible
+          .map(
+            (j) => `
+              <div class="rounded-xl bg-white text-slate-800 overflow-hidden shadow-xl border border-antique-500/40 flex flex-col">
+                <div class="h-44 bg-forest-950 overflow-hidden">
+                  <img src="${esc(j.img)}" alt="${esc(j.name)}" class="w-full h-full object-cover object-top" />
+                </div>
+                <div class="bg-forest-950 text-white p-4 flex-1 flex flex-col justify-between border-t-2 border-antique-500">
+                  <div>
+                    <h3 class="font-bold text-sm text-white">${esc(j.name)}</h3>
+                    <p class="text-[11px] text-slate-300 mt-1.5 leading-relaxed">${esc(j.bio)}</p>
+                  </div>
+                </div>
+              </div>
+            `
+          )
+          .join('');
+      }
+      function openServiceModal(title, htmlContent) {
+        document.getElementById('serviceModalTitle').textContent = title;
+        document.getElementById('serviceModalBody').innerHTML = htmlContent;
+        const modal = document.getElementById('serviceModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        refreshIcons();
+      }
+      function openCauseListModal(docKey) {
+        const doc = CAUSE_LIST_DOCS[docKey];
+        if (!doc) return;
+        const rowsHtml = doc.entries
+          .map(
+            (e) => `
+              <div class="p-3 rounded-lg bg-parchment-50 border border-parchment-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                <div>
+                  <span class="font-mono font-bold text-antique-600">${esc(e.item)}</span> &bull;
+                  <strong class="font-mono text-forest-950">${esc(e.caseNo)}</strong>
+                  <div class="text-slate-700 font-medium mt-0.5">${esc(e.party)}</div>
+                </div>
+                <span class="px-2.5 py-1 rounded bg-forest-900 text-antique-400 font-semibold text-[11px] self-start sm:self-center">${esc(e.bench)}</span>
+              </div>
+            `
+          )
+          .join('');
+        openServiceModal(
+          doc.title,
+          `
+            <div class="space-y-3">
+              <div class="flex items-center justify-between text-xs text-slate-500 border-b border-slate-100 pb-2">
+                <span class="font-bold text-forest-900">${esc(doc.category)}</span>
+                <span>Supreme Court of Pakistan</span>
+              </div>
+              <div class="space-y-2">${rowsHtml}</div>
+            </div>
+          `
+        );
+      }
+      function handleQuickModal(type) {
+        if (type === 'app') {
+          openServiceModal(
+            'Supreme Court Mobile App & QR Access',
+            `
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+                <div class="sm:col-span-5 flex flex-col items-center p-3 rounded-xl bg-parchment-50 border border-antique-500/40">
+                  <svg viewBox="0 0 110 110" class="w-28 h-28 text-forest-950" fill="currentColor">
+                    <rect x="8" y="8" width="28" height="28" rx="3" /><rect x="14" y="14" width="16" height="16" fill="#FBF9F5" /><rect x="18" y="18" width="8" height="8" />
+                    <rect x="74" y="8" width="28" height="28" rx="3" /><rect x="80" y="14" width="16" height="16" fill="#FBF9F5" /><rect x="84" y="18" width="8" height="8" />
+                    <rect x="8" y="74" width="28" height="28" rx="3" /><rect x="14" y="80" width="16" height="16" fill="#FBF9F5" /><rect x="18" y="84" width="8" height="8" />
+                    <rect x="46" y="14" width="10" height="10" /><rect x="46" y="34" width="18" height="10" /><rect x="14" y="46" width="14" height="10" />
+                    <rect x="42" y="52" width="26" height="10" /><rect x="76" y="48" width="24" height="14" /><rect x="52" y="72" width="16" height="26" /><rect x="76" y="74" width="24" height="12" /><rect x="80" y="92" width="18" height="10" />
+                  </svg>
+                  <span class="text-[10px] font-mono font-bold text-forest-900 mt-1.5">SCP-APP-V2026</span>
+                </div>
+                <div class="sm:col-span-7 space-y-2 text-xs">
+                  <h4 class="font-bold text-forest-950 text-sm">Official Mobile App Features</h4>
+                  <ul class="space-y-1.5 text-slate-700 list-disc ps-4">
+                    <li>Real-time case diary &amp; next hearing SMS/push alerts</li>
+                    <li>Weekly &amp; monthly cause list lookup by case or advocate</li>
+                    <li>Instant judgment search &amp; certified status verification</li>
+                    <li>Direct access to 1818 Public Helpline &amp; e-Display boards</li>
+                  </ul>
+                </div>
+              </div>
+            `
+          );
+          return;
+        }
+        if (type === 'causelist') {
+          openServiceModal(
+            'Cause List Quick Access',
+            `
+              <div class="space-y-2.5 text-xs">
+                <button type="button" data-open-doc="proposed-7" class="w-full p-3 rounded-lg bg-parchment-50 hover:bg-parchment-100 border border-slate-200 text-start font-bold text-forest-900 cursor-pointer">Proposed Cause List - 7 (23-Nov-2026 To 18-Dec-2026)</button>
+                <button type="button" data-open-doc="final-46" class="w-full p-3 rounded-lg bg-parchment-50 hover:bg-parchment-100 border border-slate-200 text-start font-bold text-forest-900 cursor-pointer">Final Cause List - 46 (16-Nov-2026 To 20-Nov-2026) (Revised)</button>
+                <button type="button" data-open-doc="final-30l" class="w-full p-3 rounded-lg bg-parchment-50 hover:bg-parchment-100 border border-slate-200 text-start font-bold text-forest-900 cursor-pointer">Final Cause List - 30-L (16-Nov-2026 To 20-Nov-2026)</button>
+                <button type="button" data-open-doc="delist-4" class="w-full p-3 rounded-lg bg-parchment-50 hover:bg-parchment-100 border border-slate-200 text-start font-bold text-forest-900 cursor-pointer">Delisting Notice - Bench IV (20-Nov-2026)</button>
+              </div>
+            `
+          );
+          document.querySelectorAll('#serviceModalBody [data-open-doc]').forEach((b) => {
+            b.addEventListener('click', () => openCauseListModal(b.getAttribute('data-open-doc')));
+          });
+          return;
+        }
+        const templates = {
+          pfc: ['Public Facilitation Centre (PFC)', 'The Public Facilitation Centre assists litigants and advocates with case status verification, certified copies, cause list printouts, and guided e-filing helpdesk support.'],
+          videos: ['Training & Informative Videos', 'Video briefings cover e-filing walkthroughs, advocate portal registration, and courtroom video-link appearance instructions.'],
+          judgements: ['Judgement Search Repository', 'Searchable repository of Supreme Court constitutional, civil, and criminal judgments with headnotes and bench citations.'],
+          'latest-judgements': ['Latest Judgements — November 2026', 'Recently announced Supreme Court orders and constitutional bench judgments available for reference and case research.'],
+          roster: ['Roster of Sittings & Benches', 'Weekly sitting roster detailing Division and Constitutional Benches at Islamabad and Branch Registries.'],
+          museum: ['Supreme Court Museum', 'Showcasing historical judicial records, constitutional milestones, and architectural heritage of Pakistan’s judiciary.'],
+          sops: ['SOPs of Fixation of Cases', 'Standard Operating Procedures governing scrutiny, objection removal, urgent fixation, and cause list scheduling.'],
+          anticorruption: ['Anti-Corruption Cell & Helpline', 'Report misconduct or facilitation irregularities via SMS 0326-4442444, WhatsApp 0329-3266663, or Public Helpline 1818.'],
+          overseas: ['Overseas Litigant Facilitation Cell', 'Dedicated facilitation channel for overseas Pakistanis to inquire about pending petitions, powers of attorney, and hearing schedules.'],
+          newsletter: ['Quarterly Judicial Newsletter', 'Highlights judicial reforms, case disposal metrics, digitization initiatives, and bench proceedings.'],
+          videolink: ['Courtroom Video-Link Facility', 'Enabled for remote witness examination and designated hearings in accordance with bench directions.'],
+          downloads: ['Official Forms & Downloads', 'Standard petition formats, power of attorney (Vakalatnama) templates, and e-filing checklists.'],
+          library: ['Supreme Court Law Library', 'Access statutory codes, law reporters, constitutional commentaries, and research archives.'],
+          research: ['Judicial Research Centre', 'Supports benches with comparative constitutional law research and case-law digests.'],
+          faqs: ['Frequently Asked Questions (FAQs)', 'Answers to common questions on case tracking, cause lists, certified copies, and 17-digit PSID eChallan payments.'],
+          feedback: ['Feedback & Suggestions Portal', 'Submit constructive feedback to improve public facilitation and digital judicial services.'],
+          helpline: ['Public Helpline — 1818', 'Toll-free citizen facilitation assistance during judicial working hours across Pakistan.'],
+          displayboard: ['e-Display Board Status', 'Live courtroom item-number tracking indicating current case under hearing across benches.'],
+          history: ['Constitutional & Judicial Heritage', 'Tracing the evolution of the apex court and constitutional rule of law in Pakistan.'],
+          sjc: ['Supreme Judicial Council', 'Constitutional body constituted under Article 209 of the Constitution of the Islamic Republic of Pakistan.'],
+          disposal: ['Fortnightly Disposal Report', 'Tracks case institutions, disposals, and pendency figures across benches.'],
+          career: ['Careers & Law Clerkship', 'Information on judicial clerkships, administrative posts, and recruitment notices.'],
+          privacy: ['Privacy Policy', 'User session data and preferences are handled strictly for portal usability and local browser state.'],
+          terms: ['Terms of Use', 'Information displayed on this portal is provided for judicial facilitation and case management reference.'],
+          sitemap: ['Portal Sitemap', 'Sections: Hero & Registry Selector, PKT Pendency Strip & Smart Assistant, Quick Actions, Announcements & Updates, Cause Lists, Chief Justice Message & Judges Carousel, Case Docket & PSID Voucher, Justice Services, Accessibility & Footer.'],
+        };
+        const pair = templates[type] || ['Judicial Service Information', 'Official Supreme Court of Pakistan facilitation service.'];
+        openServiceModal(pair[0], `<p class="leading-relaxed text-slate-700">${esc(pair[1])}</p>`);
+      }
+      // Smart Judicial Assistant Logic
+      function generateAssistantReply(question) {
+        const q = question.toLowerCase();
+        if (q.includes('psid') || q.includes('challan') || q.includes('fee')) {
+          return 'Select your petition/copy category and paperbook folios in the eChallan & 17-Digit PSID Voucher section to generate a 17-digit PSID and printable fee summary.';
+        }
+        if (q.includes('sop') || q.includes('fixation') || q.includes('urgent')) {
+          return 'Under SOPs of Fixation of Cases, scrutinized petitions with removed objections are scheduled by bench roster and urgent applications are placed before the competent bench upon approval.';
+        }
+        if (q.includes('cause list') || q.includes('proposed') || q.includes('final')) {
+          return 'Proposed Cause Lists show advance scheduling, Final Cause Lists confirm weekly bench listings, and De-Listing Notices notify removed or adjourned items.';
+        }
+        return 'You can search cases by case number, party, or bench in the Court Case Management table, record hearing outcomes with localStorage persistence, or generate a 17-digit PSID voucher below.';
+      }
+      // Auth Modal & Validation
+      function openAuthModal(mode = 'login') {
+        const modal = document.getElementById('authModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        switchAuthTab(mode);
+        refreshIcons();
+      }
+      function closeAuthModal() {
+        const modal = document.getElementById('authModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+      function switchAuthTab(mode) {
+        const isSignup = mode === 'signup';
+        document.getElementById('portalLoginForm').classList.toggle('hidden', isSignup);
+        document.getElementById('portalSignupForm').classList.toggle('hidden', !isSignup);
+        document.getElementById('authTabLogin').className = `py-2 rounded-lg text-xs font-bold cursor-pointer ${!isSignup ? 'bg-forest-900 text-antique-400' : 'text-slate-600 hover:text-forest-900'}`;
+        document.getElementById('authTabSignup').className = `py-2 rounded-lg text-xs font-bold cursor-pointer ${isSignup ? 'bg-forest-900 text-antique-400' : 'text-slate-600 hover:text-forest-900'}`;
+      }
+      function renderSessionChip() {
+        const chip = document.getElementById('sessionUserChip');
+        const nameEl = document.getElementById('sessionUserName');
+        const roleEl = document.getElementById('sessionUserRole');
+        if (appState.user) {
+          nameEl.textContent = appState.user.name || appState.user.email;
+          roleEl.textContent = appState.user.role || 'Advocate';
+          chip.classList.remove('hidden');
+          chip.classList.add('flex');
+        } else {
+          chip.classList.add('hidden');
+          chip.classList.remove('flex');
+        }
+      }
+      function bindEvents() {
+        document.getElementById('langToggleBtn').addEventListener('click', () => {
+          setLanguage(appState.lang === 'en' ? 'ur' : 'en');
+        });
+        document.querySelectorAll('.nav-dd-trigger').forEach((trigger) => {
+          trigger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const menu = trigger.nextElementSibling;
+            const wasOpen = !menu.classList.contains('hidden');
+            document.querySelectorAll('.nav-dd-menu').forEach((m) => m.classList.add('hidden'));
+            if (!wasOpen) menu.classList.remove('hidden');
+          });
+        });
+        document.addEventListener('click', () => {
+          document.querySelectorAll('.nav-dd-menu').forEach((m) => m.classList.add('hidden'));
+        });
+        const gSearchInput = document.getElementById('globalSearchInput');
+        const clearSearchBtn = document.getElementById('clearGlobalSearchBtn');
+        gSearchInput.addEventListener('input', () => {
+          clearSearchBtn.classList.toggle('hidden', !gSearchInput.value);
+          document.getElementById('docketFilterSearch').value = gSearchInput.value;
+          renderDocketTable();
+        });
+        clearSearchBtn.addEventListener('click', () => {
+          gSearchInput.value = '';
+          clearSearchBtn.classList.add('hidden');
+          document.getElementById('docketFilterSearch').value = '';
+          renderDocketTable();
+        });
+        document.getElementById('globalSearchForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          document.getElementById('docketFilterSearch').value = gSearchInput.value;
+          renderDocketTable();
+          document.getElementById('case-docket-section').scrollIntoView({ behavior: 'smooth' });
+        });
+        document.getElementById('prevHeroSlideBtn').addEventListener('click', () => {
+          appState.heroSlideIndex = (appState.heroSlideIndex - 1 + HERO_SLIDES.length) % HERO_SLIDES.length;
+          renderHeroSlide();
+        });
+        document.getElementById('nextHeroSlideBtn').addEventListener('click', () => {
+          appState.heroSlideIndex = (appState.heroSlideIndex + 1) % HERO_SLIDES.length;
+          renderHeroSlide();
+        });
+        document.querySelectorAll('button[data-pendency-info]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const key = btn.getAttribute('data-pendency-info');
+            const infoMap = {
+              opening: 'Opening Pendency (31,616): Active cases pending at the start of the reporting period.',
+              institution: 'Institution (77): Newly instituted petitions and appeals registered in the reporting period.',
+              disposal: 'Disposal (125): Cases decided, disposed of, or concluded by benches.',
+              closing: 'Closing Pendency (31,568): Net pending cases carried forward after accounting for institution and disposal.',
+            };
+            showToast(infoMap[key] || 'Pendency metric updated', 'info');
+          });
+        });
+        document.querySelectorAll('[data-quick-modal]').forEach((el) => {
+          el.addEventListener('click', () => handleQuickModal(el.getAttribute('data-quick-modal')));
+        });
+        document.querySelectorAll('[data-quick-action]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const act = btn.getAttribute('data-quick-action');
+            if (act === 'case-search') {
+              document.getElementById('case-docket-section').scrollIntoView({ behavior: 'smooth' });
+              document.getElementById('docketFilterSearch').focus();
+            } else if (act === 'cause-list') {
+              document.getElementById('cause-lists-section').scrollIntoView({ behavior: 'smooth' });
+            } else if (act === 'press-release') {
+              appState.activeUpdateTab = 'Press Release';
+              renderUpdatesList();
+              document.getElementById('updates-section').scrollIntoView({ behavior: 'smooth' });
+            } else if (act === 'echallan') {
+              document.getElementById('echallan-section').scrollIntoView({ behavior: 'smooth' });
+            }
+          });
+        });
+        // Smart Judicial Assistant modal
+        const assistantModal = document.getElementById('smartAssistantModal');
+        document.getElementById('openSmartAssistantBtn').addEventListener('click', () => {
+          assistantModal.classList.remove('hidden');
+          assistantModal.classList.add('flex');
+          refreshIcons();
+        });
+        document.getElementById('closeSmartAssistantBtn').addEventListener('click', () => {
+          assistantModal.classList.add('hidden');
+          assistantModal.classList.remove('flex');
+        });
+        const appendAssistantTurn = (questionText) => {
+          const thread = document.getElementById('assistantThread');
+          const reply = generateAssistantReply(questionText);
+          const turn = document.createElement('div');
+          turn.className = 'space-y-1.5 text-xs';
+          turn.innerHTML = `
+            <div class="p-2 rounded-lg bg-forest-100 text-forest-950 font-semibold ms-6">${esc(questionText)}</div>
+            <div class="p-2.5 rounded-lg bg-white border border-slate-200 text-slate-700"><strong class="text-forest-900 block mb-0.5">Judicial Assistant</strong>${esc(reply)}</div>
+          `;
+          thread.appendChild(turn);
+          thread.scrollTop = thread.scrollHeight;
+        };
+        document.querySelectorAll('.assistant-chip').forEach((chip) => {
+          chip.addEventListener('click', () => appendAssistantTurn(chip.getAttribute('data-assistant-q')));
+        });
+        document.getElementById('assistantQueryForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const inp = document.getElementById('assistantQueryInput');
+          const q = inp.value.trim();
+          if (!q) return;
+          appendAssistantTurn(q);
+          inp.value = '';
+        });
+        // Cause list cards & View All
+        document.querySelectorAll('.cause-item-btn').forEach((btn) => {
+          btn.addEventListener('click', () => openCauseListModal(btn.getAttribute('data-cause-doc')));
+        });
+        document.getElementById('viewAllCauseListsBtn').addEventListener('click', () => {
+          openServiceModal(
+            'All Cause Lists — Supreme Court of Pakistan',
+            `
+              <div class="space-y-2 text-xs">
+                <button type="button" data-open-doc="proposed-7" class="w-full p-3 rounded-lg bg-parchment-50 hover:bg-parchment-100 border border-slate-200 text-start font-semibold text-forest-900 cursor-pointer">Proposed Cause List - 7 (23-Nov-2026 To 18-Dec-2026) — Monthly</button>
+                <button type="button" data-open-doc="final-46" class="w-full p-3 rounded-lg bg-parchment-50 hover:bg-parchment-100 border border-slate-200 text-start font-semibold text-forest-900 cursor-pointer">Final Cause List - 46 (16-Nov-2026 To 20-Nov-2026) (Revised) — Weekly</button>
+                <button type="button" data-open-doc="final-30l" class="w-full p-3 rounded-lg bg-parchment-50 hover:bg-parchment-100 border border-slate-200 text-start font-semibold text-forest-900 cursor-pointer">Final Cause List - 30-L (16-Nov-2026 To 20-Nov-2026) — Weekly</button>
+                <button type="button" data-open-doc="delist-4" class="w-full p-3 rounded-lg bg-parchment-50 hover:bg-parchment-100 border border-slate-200 text-start font-semibold text-forest-900 cursor-pointer">Delisting Notice - Bench IV (20-Nov-2026) — De-Listing</button>
+              </div>
+            `
+          );
+          document.querySelectorAll('#serviceModalBody [data-open-doc]').forEach((b) => {
+            b.addEventListener('click', () => openCauseListModal(b.getAttribute('data-open-doc')));
+          });
+        });
+        // Updates tabs & search filter
+        document.getElementById('updatesFilterInput').addEventListener('input', renderUpdatesList);
+        document.querySelectorAll('.update-tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            appState.activeUpdateTab = btn.getAttribute('data-update-tab');
+            document.querySelectorAll('.update-tab-btn').forEach((b) => {
+              b.className = 'update-tab-btn px-3.5 py-2.5 border-b-2 border-transparent text-slate-600 hover:text-forest-900 cursor-pointer';
+            });
+            btn.className = 'update-tab-btn px-3.5 py-2.5 border-b-2 border-forest-800 text-forest-900 bg-white rounded-t-lg cursor-pointer';
+            renderUpdatesList();
+          });
+        });
+        document.getElementById('viewAllUpdatesBtn').addEventListener('click', () => {
+          const all = Object.entries(UPDATES_DATA).flatMap(([cat, arr]) => arr.map((x) => ({ ...x, cat })));
+          openServiceModal(
+            'All Recent Judicial Updates',
+            all.map((u) => `<div class="p-3 rounded-lg bg-slate-50 border border-slate-200"><div class="text-[11px] font-bold text-antique-600">${esc(u.cat)} &bull; ${esc(u.date)}</div><div class="text-xs font-semibold text-forest-950 mt-0.5">${esc(u.text)}</div></div>`).join('')
+          );
+        });
+        // Docket filters, Reset Demo Data & Hearing Outcome modal
+        document.getElementById('docketFilterSearch').addEventListener('input', renderDocketTable);
+        document.getElementById('docketBenchFilter').addEventListener('input', renderDocketTable);
+        document.getElementById('docketCourtFilter').addEventListener('change', renderDocketTable);
+        document.getElementById('docketStatusFilter').addEventListener('change', renderDocketTable);
+        document.getElementById('resetDemoCasesBtn').addEventListener('click', () => {
+          appState.cases = structuredClone(INITIAL_CASES);
+          persistCases();
+          renderDocketTable();
+          showToast('Demo case docket restored to default records.', 'info');
+        });
+        ['docketRecordHearingBtn', 'quickRecordHearingHeaderBtn', 'navOpenHearingModal'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.addEventListener('click', () => openHearingModal());
+        });
+        document.getElementById('closeHearingModalBtn').addEventListener('click', closeHearingModal);
+        document.getElementById('cancelHearingModalBtn').addEventListener('click', closeHearingModal);
+        document.getElementById('closeCaseDetailBtn').addEventListener('click', () => {
+          document.getElementById('caseDetailModal').classList.add('hidden');
+          document.getElementById('caseDetailModal').classList.remove('flex');
+        });
+        document.getElementById('closeServiceModalBtn').addEventListener('click', () => {
+          document.getElementById('serviceModal').classList.add('hidden');
+          document.getElementById('serviceModal').classList.remove('flex');
+        });
+        document.getElementById('hearingForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const caseNum = document.getElementById('hearingCaseSelect').value;
+          const outcome = document.getElementById('hearingOutcomeSelect').value;
+          const nextDate = document.getElementById('hearingNextDateInput').value;
+          const remarks = document.getElementById('hearingRemarksInput').value.trim();
+          if (!caseNum || !outcome || !nextDate || !remarks) return;
+          const idx = appState.cases.findIndex((c) => c.caseNumber === caseNum);
+          if (idx === -1) return;
+          const updated = { ...appState.cases[idx] };
+          updated.status = outcomeToStatus(outcome);
+          updated.nextHearingDate = nextDate;
+          updated.history = Array.isArray(updated.history) ? [...updated.history] : [];
+          updated.history.push({
+            date: new Date().toISOString().split('T')[0],
+            outcome,
+            remarks,
+          });
+          appState.cases[idx] = updated;
+          persistCases();
+          renderDocketTable();
+          closeHearingModal();
+          showToast(`Saved ${outcome} for ${caseNum}`, 'success');
+        });
+        // Main 17-Digit PSID Voucher Generator & Print
+        document.getElementById('mainChallanForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const feeType = document.getElementById('mainChallanType').value;
+          const pages = Math.max(1, parseInt(document.getElementById('mainChallanPages').value || '1', 10));
+          const payer = document.getElementById('mainChallanPayer').value.trim() || 'Litigant / Counsel';
+          const ref = document.getElementById('mainChallanCaseRef').value.trim() || 'General Filing';
+          const base = feeType === 'constitution' ? 2500 : feeType === 'civil' ? 1500 : 1000;
+          const total = base + pages * 25;
+          // 17-digit PSID (4 prefix + 13 random digits)
+          const psid17 = '9001' + String(Math.floor(1000000000000 + Math.random() * 8999999999999));
+          document.getElementById('voucherPsidCode').textContent = psid17;
+          document.getElementById('voucherAmountText').textContent = `PKR ${total.toLocaleString()}`;
+          document.getElementById('voucherPayerText').textContent = payer;
+          document.getElementById('voucherRefText').textContent = ref;
+          showToast(`Generated 17-digit PSID: ${psid17}`, 'success');
+        });
+        document.getElementById('printChallanBtn').addEventListener('click', () => {
+          window.print();
+        });
+        // Judges carousel buttons
+        const stepJudges = (delta) => {
+          appState.judgesOffset = (appState.judgesOffset + delta + JUDGES_LIST.length) % JUDGES_LIST.length;
+          renderJudgesCarousel();
+        };
+        document.getElementById('judgesPrevBtn').addEventListener('click', () => stepJudges(-1));
+        document.getElementById('judgesNextBtn').addEventListener('click', () => stepJudges(1));
+        document.getElementById('judgesPrevMobileBtn').addEventListener('click', () => stepJudges(-1));
+        document.getElementById('judgesNextMobileBtn').addEventListener('click', () => stepJudges(1));
+        // Accessibility panel controls
+        const a11yPanel = document.getElementById('accessibilityPanel');
+        const syncFontReadout = () => {
+          document.getElementById('fontScaleReadout').textContent = `${Math.round(appState.fontScale * 100)}%`;
+        };
+        document.getElementById('accessibilityToggleBtn').addEventListener('click', () => {
+          a11yPanel.classList.toggle('hidden');
+          refreshIcons();
+        });
+        document.getElementById('closeAccessibilityBtn').addEventListener('click', () => a11yPanel.classList.add('hidden'));
+        document.getElementById('fontIncreaseBtn').addEventListener('click', () => {
+          appState.fontScale = Math.min(1.25, +(appState.fontScale + 0.05).toFixed(2));
+          document.documentElement.style.fontSize = `${appState.fontScale * 16}px`;
+          syncFontReadout();
+        });
+        document.getElementById('fontDecreaseBtn').addEventListener('click', () => {
+          appState.fontScale = Math.max(0.9, +(appState.fontScale - 0.05).toFixed(2));
+          document.documentElement.style.fontSize = `${appState.fontScale * 16}px`;
+          syncFontReadout();
+        });
+        document.getElementById('toggleHighContrastBtn').addEventListener('click', () => {
+          document.body.classList.toggle('high-contrast');
+        });
+        document.getElementById('toggleGrayscaleBtn').addEventListener('click', () => {
+          document.body.classList.toggle('grayscale-mode');
+        });
+        document.getElementById('toggleDyslexiaSpacingBtn').addEventListener('click', () => {
+          document.body.classList.toggle('dyslexia-spacing');
+        });
+        document.getElementById('resetAccessibilityBtn').addEventListener('click', () => {
+          appState.fontScale = 1;
+          document.documentElement.style.fontSize = '16px';
+          syncFontReadout();
+          document.body.classList.remove('high-contrast', 'grayscale-mode', 'dyslexia-spacing');
+          showToast('Accessibility settings reset.', 'info');
+        });
+        // Auth modal & validation (Role + 13-digit CNIC + 11-digit mobile starting with 03)
+        ['openAuthFromHeaderBtn', 'pillOpenAuthBtn', 'footerOpenAuthBtn'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.addEventListener('click', () => openAuthModal('login'));
+        });
+        document.getElementById('closeAuthModalBtn').addEventListener('click', closeAuthModal);
+        document.getElementById('authTabLogin').addEventListener('click', () => switchAuthTab('login'));
+        document.getElementById('authTabSignup').addEventListener('click', () => switchAuthTab('signup'));
+        document.getElementById('sessionLogoutBtn').addEventListener('click', () => {
+          appState.user = null;
+          persistUser(null);
+          renderSessionChip();
+          showToast('Logged out.', 'info');
+        });
+        document.querySelectorAll('.pw-toggle-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const inp = document.getElementById(btn.getAttribute('data-pw-target'));
+            if (!inp) return;
+            inp.type = inp.type === 'password' ? 'text' : 'password';
+          });
+        });
+        const cnicField = document.getElementById('signupCnicField');
+        const phoneField = document.getElementById('signupPhoneField');
+        cnicField.addEventListener('input', () => {
+          const cleaned = cnicField.value.replace(/\D+/g, '').slice(0, 13);
+          const errEl = document.getElementById('signupCnicErr');
+          if (cnicField.value !== cleaned) {
+            cnicField.value = cleaned;
+            errEl.textContent = 'CNIC must contain numeric digits (0–9) only.';
+            errEl.classList.remove('hidden');
+          } else {
+            errEl.textContent = '';
+            errEl.classList.add('hidden');
+          }
+        });
+        phoneField.addEventListener('input', () => {
+          const cleaned = phoneField.value.replace(/\D+/g, '').slice(0, 11);
+          const errEl = document.getElementById('signupPhoneErr');
+          if (phoneField.value !== cleaned) {
+            phoneField.value = cleaned;
+            errEl.textContent = 'Mobile number must contain numeric digits (0–9) only.';
+            errEl.classList.remove('hidden');
+          } else {
+            errEl.textContent = '';
+            errEl.classList.add('hidden');
+          }
+        });
+        document.getElementById('portalLoginForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const role = document.getElementById('portalRoleSelect').value;
+          const email = document.getElementById('loginEmailField').value.trim();
+          const pw = document.getElementById('loginPasswordField').value;
+          const emailErr = document.getElementById('loginEmailErr');
+          const pwErr = document.getElementById('loginPasswordErr');
+          emailErr.classList.add('hidden');
+          pwErr.classList.add('hidden');
+          let ok = true;
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            emailErr.textContent = 'Please enter a valid email address.';
+            emailErr.classList.remove('hidden');
+            ok = false;
+          }
+          if (!pw || pw.length < 6) {
+            pwErr.textContent = 'Password must be at least 6 characters.';
+            pwErr.classList.remove('hidden');
+            ok = false;
+          }
+          if (!ok) return;
+          appState.user = { name: email.split('@')[0], email, role };
+          persistUser(appState.user);
+          renderSessionChip();
+          closeAuthModal();
+          showToast(`Signed in as ${role}: ${appState.user.name}`, 'success');
+        });
+        document.getElementById('portalSignupForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const role = document.getElementById('portalRoleSelect').value;
+          const name = document.getElementById('signupFullNameField').value.trim();
+          const cnic = cnicField.value.trim();
+          const phone = phoneField.value.trim();
+          const email = document.getElementById('signupEmailField').value.trim();
+         const confirmPw = document.getElementById('signupConfirmPasswordField').value;
+          const errIds = ['signupNameErr', 'signupCnicErr', 'signupPhoneErr', 'signupEmailErr', 'signupPasswordErr', 'signupConfirmPasswordErr'];
+        
+          errIds.forEach((id) => {
+            const el = document.getElementById(id);
+            el.textContent = '';
+            el.classList.add('hidden');
+          });
+          let ok = true;
+          if (name.length < 3) {
+            const el = document.getElementById('signupNameErr');
+            el.textContent = 'Full name must be at least 3 characters.';
+            el.classList.remove('hidden');
+            ok = false;
+          }
+          if (!/^\d{13}$/.test(cnic)) {
+            const el = document.getElementById('signupCnicErr');
+            el.textContent = 'CNIC must be strictly 13 numeric digits.';
+            el.classList.remove('hidden');
+            ok = false;
+          }
+          if (!/^03\d{9}$/.test(phone)) {
+            const el = document.getElementById('signupPhoneErr');
+            el.textContent = 'Mobile number must be 11 numeric digits starting with 03.';
+            el.classList.remove('hidden');
+            ok = false;
+          }
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            const el = document.getElementById('signupEmailErr');
+            el.textContent = 'Please enter a valid email address.';
+            el.classList.remove('hidden');
+            ok = false;
+          }
+          if (!pw || pw.length < 6) {
+            const el = document.getElementById('signupPasswordErr');
+            el.textContent = 'Password must be at least 6 characters.';
+            el.classList.remove('hidden');
+            ok = false;
+          }
+          if (confirmPw !== pw) {
+            const el = document.getElementById('signupConfirmPasswordErr');
+            el.textContent = 'Passwords do not match.';
+            el.classList.remove('hidden');
+            ok = false;
+          }
+          if (!ok) return;
+          appState.user = { name, cnic, phone, email, role };
+          persistUser(appState.user);
+          renderSessionChip();
+          closeAuthModal();
+          showToast(`Registered ${role}: ${name}`, 'success');
+        });
+      }
+      document.addEventListener('DOMContentLoaded', () => {
+        bindEvents();
+        setLanguage(appState.lang);
+        updateClock();
+        setInterval(updateClock, 1000);
+        renderRegistryPills();
+        renderUpdatesList();
+        renderPublicServicesRows();
+        renderDocketTable();
+        renderJudgesCarousel();
+        renderSessionChip();
+        refreshIcons();
+      });
+    })();
+    
+  </script>
+  <script src="portal-api.js"></script>
+ 
+  <!-- 3-Line Icon Toggle Button (Bina Text Ke) -->
+  <button type="button" id="openRightNavBtn" onclick="toggleRightNavDrawer(true)" aria-label="Open Navigation Drawer"
+    title="Menu"
+    class="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-slate-300 bg-white text-slate-800 hover:bg-slate-100 shrink-0 transition-colors">
+    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+      <line x1="3" y1="6" x2="21" y2="6" />
+      <line x1="3" y1="12" x2="21" y2="12" />
+      <line x1="3" y1="18" x2="21" y2="18" />
+    </svg>
+  </button>
+  
+  <!-- Backdrop -->
+  <div id="rightNavBackdrop" onclick="toggleRightNavDrawer(false)"
+    class="fixed inset-0 z-40 hidden bg-slate-900/40 backdrop-blur-[1px] transition-opacity">
+  </div>
+  
+  <!-- Right Side Slide-Out Navigation Drawer -->
+  <aside id="rightNavDrawer" aria-label="Right Side Court Navigation"
+    class="fixed top-0 right-0 z-50 h-full w-80 max-w-[85vw] translate-x-full transition-transform duration-300 ease-out bg-white border-l border-slate-200 shadow-2xl flex flex-col">
+  
+    <!-- Drawer Header -->
+    <div style="background-color:#052e16;color:#ffffff;border-bottom:1px solid #14532d;"
+      class="flex items-center justify-between px-4 py-3.5">
+      <div>
+        <h2 style="color:#ffffff;" class="text-sm font-semibold">Court Portal Menu</h2>
+        <p style="color:#d1fae5;" class="text-xs">Quick Navigation &amp; Actions</p>
+      </div>
+      <button type="button" onclick="toggleRightNavDrawer(false)" aria-label="Close Navigation Drawer"
+        style="color:#ffffff;" class="px-2.5 py-1 rounded-md hover:bg-emerald-900 text-sm font-medium cursor-pointer">
+        ×
+      </button>
+    </div>
+  
+    <!-- Drawer Body -->
+    <div class="flex-1 overflow-y-auto px-3 py-4 space-y-5">
+  
+      <!-- Group 1: Main Menu -->
+      <div>
+        <p class="px-2.5 mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+          Main Menu
+        </p>
+        <nav class="flex flex-col gap-1">
+          <a href="#top" onclick="toggleRightNavDrawer(false)"
+            class="px-3 py-2 rounded-lg text-sm text-slate-700 hover:bg-slate-100 hover:text-slate-900">
+            Home
+          </a>
+          <a href="#about-section" onclick="toggleRightNavDrawer(false)"
+            class="px-3 py-2 rounded-lg text-sm text-slate-700 hover:bg-slate-100 hover:text-slate-900">
+            About
+          </a>
+          <a href="#judges-section" onclick="toggleRightNavDrawer(false)"
+            class="px-3 py-2 rounded-lg text-sm text-slate-700 hover:bg-slate-100 hover:text-slate-900">
+            Judges
+          </a>
+          <a href="#cases-section" onclick="toggleRightNavDrawer(false)"
+            class="px-3 py-2 rounded-lg text-sm text-slate-700 hover:bg-slate-100 hover:text-slate-900">
+            Case Management
+          </a>
+          <a href="#hearings-section" onclick="toggleRightNavDrawer(false)"
+            class="px-3 py-2 rounded-lg text-sm text-slate-700 hover:bg-slate-100 hover:text-slate-900">
+            Hearing Results
+          </a>
+          <a href="#services-section" onclick="toggleRightNavDrawer(false)"
+            class="px-3 py-2 rounded-lg text-sm text-slate-700 hover:bg-slate-100 hover:text-slate-900">
+            Public Facilitation Services
+          </a>
+          <a href="#echallan-section" onclick="toggleRightNavDrawer(false)"
+            class="px-3 py-2 rounded-lg text-sm text-slate-700 hover:bg-slate-100 hover:text-slate-900">
+            eChallan / PSID Voucher
+          </a>
+          <a href="#footer-section" onclick="toggleRightNavDrawer(false)"
+            class="px-3 py-2 rounded-lg text-sm text-slate-700 hover:bg-slate-100 hover:text-slate-900">
+            Contact Us
+          </a>
+        </nav>
+      </div>
+  
+      <!-- Group 2: More Sections & Quick Actions -->
+      <div class="pt-4 border-t border-slate-200">
+        <p class="px-2.5 mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+          More &amp; Quick Actions
+        </p>
+        <div class="flex flex-col gap-1">
+          <a href="#library-section" onclick="toggleRightNavDrawer(false)"
+            class="px-3 py-2 rounded-lg text-sm text-slate-700 hover:bg-slate-100 hover:text-slate-900">
+            Library
+          </a>
+          <a href="#research-section" onclick="toggleRightNavDrawer(false)"
+            class="px-3 py-2 rounded-lg text-sm text-slate-700 hover:bg-slate-100 hover:text-slate-900">
+            Research Centre
+          </a>
+          <a href="#press-section" onclick="toggleRightNavDrawer(false)"
+            class="px-3 py-2 rounded-lg text-sm text-slate-700 hover:bg-slate-100 hover:text-slate-900">
+            Press Release
+          </a>
+          <a href="#media-section" onclick="toggleRightNavDrawer(false)"
+            class="px-3 py-2 rounded-lg text-sm text-slate-700 hover:bg-slate-100 hover:text-slate-900">
+            Media Gallery
+          </a>
+  
+          <!-- Record Hearing Action Button -->
+          <button type="button" onclick="triggerQuickRecordHearing()"
+            class="mt-2 w-full px-3 py-2 rounded-lg bg-slate-900 text-white hover:bg-slate-800 text-sm font-medium text-center">
+            Record Hearing
+          </button>
+        </div>
+      </div>
+  
+    </div>
+  </aside>
+  
+  <script>
+    function toggleRightNavDrawer(forceOpen) {
+      const drawer = document.getElementById("rightNavDrawer");
+      const backdrop = document.getElementById("rightNavBackdrop");
+      if (!drawer || !backdrop) return;
+
+      const isClosed = drawer.classList.contains("translate-x-full");
+      const shouldOpen = typeof forceOpen === "boolean" ? forceOpen : isClosed;
+
+      if (shouldOpen) {
+        drawer.classList.remove("translate-x-full");
+        backdrop.classList.remove("hidden");
+      } else {
+        drawer.classList.add("translate-x-full");
+        backdrop.classList.add("hidden");
+      }
+    }
+
+    function triggerQuickRecordHearing() {
+      toggleRightNavDrawer(false);
+      const existingBtn = document.getElementById("quickRecordHearingHeaderBtn");
+      if (existingBtn) {
+        existingBtn.click();
+      } else {
+        const section = document.getElementById("hearings-section") || document.getElementById("cases-section");
+        if (section) section.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        toggleRightNavDrawer(false);
+      }
+    });
+  </script>
+<script>
+  (function () {
+    if (document.getElementById('scpChatbotLauncher')) return;
+
+    const launcher = document.createElement('button');
+    launcher.type = 'button';
+    launcher.id = 'scpChatbotLauncher';
+    launcher.innerHTML = '💬 Portal Assistant';
+    launcher.style.cssText =
+      'position:fixed;right:18px;bottom:76px;z-index:9998;background:#052e16;color:#ffffff;border:1px solid #fbbf24;border-radius:999px;padding:10px 16px;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,0.25);';
+
+    const panel = document.createElement('div');
+    panel.id = 'scpChatbotPanel';
+    panel.style.cssText =
+      'position:fixed;right:18px;bottom:128px;width:340px;max-width:calc(100vw - 36px);z-index:9999;display:none;flex-direction:column;background:#ffffff;border:1px solid #cbd5e1;border-radius:16px;overflow:hidden;box-shadow:0 16px 40px rgba(15,23,42,0.28);';
+
+    panel.innerHTML = `
+    <div style="background:#052e16;color:#ffffff;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+      <div>
+        <div style="font-size:13px;font-weight:700;">Website Assistant</div>
+        <div id="scpTokenCounter" style="font-size:11px;color:#fde68a;margin-top:2px;">0/1000 tokens used</div>
+      </div>
+      <button type="button" id="scpChatbotClose" style="background:#14532d;color:#ffffff;border:none;border-radius:8px;width:28px;height:28px;font-size:16px;cursor:pointer;">&times;</button>
+    </div>
+    <div id="scpChatbotMessages" style="height:240px;overflow-y:auto;padding:12px;background:#f8fafc;display:flex;flex-direction:column;gap:8px;font-size:12.5px;">
+      <div style="background:#ecfdf5;color:#064e3b;padding:8px 10px;border-radius:10px;">
+        Ask me anything about this website (cases, cause lists, PSID vouchers, helpline 1818, or portal sections).
+      </div>
+    </div>
+    <form id="scpChatbotForm" style="display:flex;gap:6px;padding:10px;border-top:1px solid #e2e8f0;background:#ffffff;">
+      <input type="text" id="scpChatbotInput" placeholder="Ask about this website..." style="flex:1;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:12.5px;" required />
+      <button type="submit" id="scpChatbotSend" style="background:#052e16;color:#ffffff;border:none;border-radius:8px;padding:8px 12px;font-size:12.5px;font-weight:600;cursor:pointer;">Send</button>
+    </form>
+  `;
+
+    document.body.appendChild(launcher);
+    document.body.appendChild(panel);
+
+    const messagesEl = document.getElementById('scpChatbotMessages');
+    const counterEl = document.getElementById('scpTokenCounter');
+    const inputEl = document.getElementById('scpChatbotInput');
+    const sendBtn = document.getElementById('scpChatbotSend');
+
+    const appendBubble = (text, isUser = false) => {
+      const bubble = document.createElement('div');
+      bubble.textContent = text;
+      bubble.style.cssText = isUser
+        ? 'align-self:flex-end;background:#052e16;color:#ffffff;padding:8px 10px;border-radius:10px;max-width:85%;white-space:pre-line;'
+        : 'align-self:flex-start;background:#ffffff;color:#0f172a;border:1px solid #e2e8f0;padding:8px 10px;border-radius:10px;max-width:88%;white-space:pre-line;';
+      messagesEl.appendChild(bubble);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    };
+
+    launcher.addEventListener('click', () => {
+      panel.style.display = panel.style.display === 'none' ? 'flex' : 'none';
+      if (panel.style.display === 'flex') inputEl.focus();
+    });
+
+    document.getElementById('scpChatbotClose').addEventListener('click', () => {
+      panel.style.display = 'none';
+    });
+
+    document.getElementById('scpChatbotForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const q = inputEl.value.trim();
+      if (!q) return;
+
+      appendBubble(q, true);
+      inputEl.value = '';
+      sendBtn.disabled = true;
+
+      try {
+        const res = await fetch('./api/chatbot.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: q })
+        });
+        const rawText = await res.text();
+        if (!rawText) {
+          throw new Error(`Empty response from server (HTTP ${res.status})`);
+        }
+        const data = JSON.parse(rawText);
+        if (!res.ok || data.success === false) {
+          throw new Error(data.message || `Chat request failed (HTTP ${res.status})`);
+        }
+
+        if (typeof data.tokens_used === 'number' && typeof data.max_tokens === 'number') {
+          counterEl.textContent = `${data.tokens_used}/${data.max_tokens} tokens used`;
+        }
+
+        appendBubble(data.reply || '', false);
+
+        if (data.blocked) {
+          inputEl.disabled = true;  
+          sendBtn.disabled = true;
+        } else {
+          sendBtn.disabled = false;
+        }
+      } catch (err) {
+        appendBubble(`Error: ${err.message}`, false);
+        sendBtn.disabled = false;
+      }
+      });
+  })();
+</script>
+</body>
+</html>
